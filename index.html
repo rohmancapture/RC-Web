@@ -203,6 +203,13 @@
             transform: scale(1.05);
         }
 
+        /* Smooth Testimonial Slider Track */
+        #testimonialSliderTrack {
+            display: flex;
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform;
+        }
+
         /* Smooth Scroll Reveal Animations (Desktop & Mobile Optimized) */
         .reveal-on-scroll {
             opacity: 0;
@@ -252,7 +259,7 @@
 <body class="bg-rcBlack text-rcText antialiased selection:bg-rcOrange selection:text-rcBlack">
 
     <!-- =========================================================
-1. NAVIGATION BAR
+         1. NAVIGATION BAR
     ========================================================== -->
     <header class="sticky top-0 z-40 bg-rcBlack/90 backdrop-blur-xl border-b border-rcBorder">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
@@ -285,6 +292,9 @@
                 <a href="#portofolio" class="nav-pill px-4 py-2 rounded-full text-xs font-bold text-zinc-300 hover:text-white hover:bg-rcCard">
                     Portofolio
                 </a>
+                <a href="#testimoni" class="nav-pill px-4 py-2 rounded-full text-xs font-bold text-zinc-300 hover:text-white hover:bg-rcCard">
+                    Testimoni
+                </a>
                 <a href="#jurnal" class="nav-pill px-4 py-2 rounded-full text-xs font-bold text-zinc-300 hover:text-white hover:bg-rcCard">
                     Jurnal & Video
                 </a>
@@ -307,13 +317,14 @@
             <a href="#tentang" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-full text-sm font-bold text-zinc-200 hover:bg-rcCard">Tentang</a>
             <a href="#layanan" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-full text-sm font-bold text-zinc-200 hover:bg-rcCard">Layanan</a>
             <a href="#portofolio" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-full text-sm font-bold text-zinc-200 hover:bg-rcCard">Portofolio</a>
+            <a href="#testimoni" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-full text-sm font-bold text-zinc-200 hover:bg-rcCard">Testimoni</a>
             <a href="#jurnal" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-full text-sm font-bold text-zinc-200 hover:bg-rcCard">Jurnal & Video</a>
             <a href="#kontak" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-full text-sm font-bold bg-rcOrange text-rcBlack text-center mt-2">Booking Jadwal</a>
         </div>
     </header>
 
     <!-- =========================================================
-2. HERO SECTION
+         2. HERO SECTION
     ========================================================== -->
     <section id="beranda" class="bg-rc-ambient pt-10 pb-16 sm:pt-16 sm:pb-24 border-b border-rcBorder">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -414,7 +425,7 @@
     </section>
 
     <!-- =========================================================
-3. TENTANG SAYA & LAYANAN UTAMA
+         3. TENTANG SAYA & LAYANAN UTAMA
     ========================================================== -->
     <section id="tentang" class="py-16 sm:py-24 border-b border-rcBorder">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
@@ -501,7 +512,7 @@
     </section>
 
     <!-- =========================================================
-4. PORTOFOLIO KARYA
+         4. PORTOFOLIO KARYA
     ========================================================== -->
     <section id="portofolio" class="py-16 sm:py-24 border-b border-rcBorder">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-9">
@@ -551,7 +562,56 @@
     </section>
 
     <!-- =========================================================
-5. JURNAL, TIPS & VIDEO BTS
+         5. TESTIMONI KLIEN (OUR CLIENT HAPPY)
+         Desktop: 3 Tampil | Mobile: 2 Tampil + Tombol Slider
+    ========================================================== -->
+    <section id="testimoni" class="py-16 sm:py-24 border-b border-rcBorder">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-9">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 reveal-on-scroll">
+                <div class="space-y-2">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-rcOrange/15 text-rcOrangeLight text-xs font-bold">
+                        <i class="fa-solid fa-star"></i>
+                        <span>Cerita Klien</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-4xl font-bold text-white">Our Client <span class="text-rcOrange">Happy</span></h2>
+                    <p class="text-xs sm:text-sm text-rcMuted font-sans max-w-xl">
+                        Pengalaman langsung dari mereka yang sudah mengabadikan momen spesialnya bersama Rohman Capture.
+                    </p>
+                </div>
+
+                <!-- Tombol Slider Kiri & Kanan -->
+                <div class="flex items-center gap-2.5 self-start sm:self-end">
+                    <button
+                        type="button"
+                        onclick="slideTestimonials(-1)"
+                        aria-label="Testimoni Sebelumnya"
+                        class="pill-btn w-11 h-11 rounded-full bg-rcSurface hover:bg-rcOrange text-zinc-200 hover:text-rcBlack border border-rcBorderHover hover:border-rcOrange flex items-center justify-center cursor-pointer shadow-orange-subtle"
+                    >
+                        <i class="fa-solid fa-arrow-left text-sm"></i>
+                    </button>
+                    <button
+                        type="button"
+                        onclick="slideTestimonials(1)"
+                        aria-label="Testimoni Berikutnya"
+                        class="pill-btn w-11 h-11 rounded-full bg-rcSurface hover:bg-rcOrange text-zinc-200 hover:text-rcBlack border border-rcBorderHover hover:border-rcOrange flex items-center justify-center cursor-pointer shadow-orange-subtle"
+                    >
+                        <i class="fa-solid fa-arrow-right text-sm"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Viewport Carousel -->
+            <div id="testimonialSwipeViewport" class="overflow-hidden reveal-on-scroll">
+                <div id="testimonialSliderTrack" class="-mx-2 sm:-mx-3"></div>
+            </div>
+
+            <!-- Indikator Titik Slider -->
+            <div id="testimonialSliderDots" class="flex items-center justify-center gap-2 pt-1 reveal-on-scroll"></div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         6. JURNAL, TIPS & VIDEO BTS
     ========================================================== -->
     <section id="jurnal" class="py-16 sm:py-24 border-b border-rcBorder">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-9">
@@ -605,7 +665,7 @@
     </section>
 
     <!-- =========================================================
-6. FORM BOOKING & KONSULTASI DIRECT WHATSAPP
+         7. FORM BOOKING & KONSULTASI DIRECT WHATSAPP
     ========================================================== -->
     <section id="kontak" class="py-16 sm:py-24">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -742,7 +802,7 @@
     </section>
 
     <!-- =========================================================
-7. FOOTER & FLOATING WHATSAPP BUTTON
+         8. FOOTER & FLOATING WHATSAPP BUTTON
     ========================================================== -->
     <footer class="border-t border-rcBorder bg-rcSurface/60 py-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 reveal-on-scroll">
@@ -935,7 +995,8 @@
             PORTFOLIO: 'rc_admin_portfolio_v2',
             CONTENT_POSTS: 'rc_admin_content_posts_v2',
             SETTINGS: 'rc_admin_settings_v2',
-            CATEGORIES: 'rc_admin_categories_v2'
+            CATEGORIES: 'rc_admin_categories_v2',
+            TESTIMONIALS: 'rc_admin_testimonials_v2'
         };
 
         let activeCategories = ['Prewedding', 'Wisuda', 'Event', 'Engagement'];
@@ -953,6 +1014,7 @@
         let lightboxCurrentIndex = 0;
         let currentLightboxItem = null;
         let scrollRevealObserver = null;
+        let testimonialCurrentIndex = 0;
 
         let activeSiteContent = {
             heroBadge: 'Fotografer Jakarta Timur',
@@ -1004,6 +1066,39 @@
                 icon: 'fa-ring',
                 title: 'Engagement',
                 desc: 'Dokumentasikan hangatnya pertemuan dua keluarga, prosesi tukar cincin, hingga sesi potret pasangan seusai acara.'
+            }
+        ];
+
+        let publicTestimonials = [
+            {
+                id: 'testi-1',
+                name: 'Dimas & Nabila',
+                session: 'Prewedding • Taman Ria Rio',
+                quote: 'Awalnya gue sama pasangan kaku banget kalau difoto, tapi Bang Rohman ngarahinnya santai kayak lagi nongkrong bareng. Hasilnya natural dan tone warnanya hangat banget!'
+            },
+            {
+                id: 'testi-2',
+                name: 'Alya, S.Psi',
+                session: 'Wisuda • UNJ Rawamangun',
+                quote: 'Sabar banget ngarahin foto bareng keluarga besar dan sahabat kampus. File editannya juga cepat selesai dan semua ekspresi candid-nya dapet banget.'
+            },
+            {
+                id: 'testi-3',
+                name: 'Reza & Fira',
+                session: 'Engagement • Duren Sawit',
+                quote: 'Dokumentasi acara lamaran kami rapi banget dari awal sampai akhir. Detail seserahan, momen tukar cincin, sampai foto keluarga semuanya tertangkap dengan hangat.'
+            },
+            {
+                id: 'testi-4',
+                name: 'Hendra Prakoso',
+                session: 'Event • Gathering Jakarta Timur',
+                quote: 'Komunikatif, datang tepat waktu, dan paham angle-angle penting selama acara berlangsung. Sangat direkomendasikan buat dokumentasi event maupun personal!'
+            },
+            {
+                id: 'testi-5',
+                name: 'Raka & Nadya',
+                session: 'Prewedding • Hutan Kota Jakarta',
+                quote: 'Bener-bener dibantu dari diskusi outfit sampai pemilihan jam cahaya terbaik. Hasil fotonya timeless dan bikin kami senyum-senyum sendiri tiap lihat galerinya.'
             }
         ];
 
@@ -1723,6 +1818,119 @@
             }
         }
 
+        // =========================================================
+        // TESTIMONIALS SLIDER ("OUR CLIENT HAPPY")
+        // Desktop (>= 1024px): 3 Tampil | Mobile (< 1024px): 2 Tampil
+        // =========================================================
+        function getTestimonialsVisibleCount() {
+            return window.innerWidth >= 1024 ? 3 : 2;
+        }
+
+        function renderTestimonialsSlider() {
+            const track = document.getElementById('testimonialSliderTrack');
+            const dotsContainer = document.getElementById('testimonialSliderDots');
+            if (!track || !dotsContainer) return;
+
+            const list = Array.isArray(publicTestimonials) ? publicTestimonials : [];
+            if (list.length === 0) return;
+
+            const visibleCount = getTestimonialsVisibleCount();
+            const maxStartIndex = Math.max(0, list.length - visibleCount);
+            if (testimonialCurrentIndex > maxStartIndex) {
+                testimonialCurrentIndex = 0;
+            }
+
+            const cardWidthPct = 100 / visibleCount;
+
+            track.innerHTML = list.map(item => `
+                <div style="flex: 0 0 ${cardWidthPct}%; max-width: ${cardWidthPct}%;" class="px-2 sm:px-3">
+                    <div class="h-full bg-rcSurface border border-rcBorder hover:border-rcOrange/45 rounded-3xl p-4 sm:p-6 flex flex-col justify-between gap-4 transition duration-300">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="w-8 h-8 rounded-xl bg-rcOrange/15 text-rcOrange flex items-center justify-center text-xs shrink-0">
+                                    <i class="fa-solid fa-quote-left"></i>
+                                </span>
+                                <div class="flex items-center gap-0.5 text-rcOrange text-[10px] sm:text-xs">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                </div>
+                            </div>
+                            <p class="text-xs sm:text-sm text-zinc-300 font-sans leading-relaxed">
+                                "${escapeHtml(item.quote)}"
+                            </p>
+                        </div>
+
+                        <div class="pt-3 border-t border-rcBorder flex items-center gap-2.5">
+                            <div class="w-8 h-8 rounded-full bg-rcOrange/15 border border-rcOrange/30 text-rcOrangeLight font-soft font-bold text-xs flex items-center justify-center shrink-0">
+                                ${escapeHtml((item.name || 'K').charAt(0).toUpperCase())}
+                            </div>
+                            <div class="min-w-0">
+                                <h4 class="text-xs sm:text-sm font-bold text-white truncate">${escapeHtml(item.name)}</h4>
+                                <p class="text-[10px] sm:text-xs text-rcOrangeLight font-soft truncate">${escapeHtml(item.session || 'Klien Rohman Capture')}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            const offsetPct = testimonialCurrentIndex * cardWidthPct;
+            track.style.transform = `translate3d(-${offsetPct}%, 0, 0)`;
+
+            const totalPositions = maxStartIndex + 1;
+            if (totalPositions <= 1) {
+                dotsContainer.innerHTML = '';
+            } else {
+                dotsContainer.innerHTML = Array.from({ length: totalPositions }).map((_, idx) => {
+                    const isActive = idx === testimonialCurrentIndex;
+                    return `
+                        <button
+                            type="button"
+                            onclick="goToTestimonialSlide(${idx})"
+                            aria-label="Slide Testimoni ${idx + 1}"
+                            class="h-2 rounded-full transition-all duration-300 cursor-pointer ${isActive ? 'w-7 bg-rcOrange' : 'w-2 bg-zinc-700 hover:bg-zinc-500'}"
+                        ></button>
+                    `;
+                }).join('');
+            }
+        }
+
+        function slideTestimonials(delta) {
+            const list = Array.isArray(publicTestimonials) ? publicTestimonials : [];
+            const visibleCount = getTestimonialsVisibleCount();
+            const maxStartIndex = Math.max(0, list.length - visibleCount);
+            if (maxStartIndex === 0) return;
+
+            testimonialCurrentIndex += delta;
+            if (testimonialCurrentIndex > maxStartIndex) testimonialCurrentIndex = 0;
+            if (testimonialCurrentIndex < 0) testimonialCurrentIndex = maxStartIndex;
+            renderTestimonialsSlider();
+        }
+
+        function goToTestimonialSlide(index) {
+            testimonialCurrentIndex = index;
+            renderTestimonialsSlider();
+        }
+
+        function bindTestimonialSwipe() {
+            const viewport = document.getElementById('testimonialSwipeViewport');
+            if (!viewport) return;
+            let startX = 0;
+            viewport.addEventListener('touchstart', function(e) {
+                if (e.touches && e.touches.length > 0) startX = e.touches[0].clientX;
+            }, { passive: true });
+            viewport.addEventListener('touchend', function(e) {
+                if (e.changedTouches && e.changedTouches.length > 0) {
+                    const diffX = e.changedTouches[0].clientX - startX;
+                    if (Math.abs(diffX) > 40) {
+                        slideTestimonials(diffX < 0 ? 1 : -1);
+                    }
+                }
+            }, { passive: true });
+        }
+
         function filterContentPosts(type) {
             currentContentFilter = type || 'All';
 
@@ -1989,6 +2197,10 @@
             if (Array.isArray(data.contentPosts) && data.contentPosts.length > 0) {
                 publicContentPosts = data.contentPosts;
             }
+
+            if (Array.isArray(data.testimonials) && data.testimonials.length > 0) {
+                publicTestimonials = data.testimonials;
+            }
         }
 
         function loadLocalAndCachedState() {
@@ -2062,6 +2274,16 @@
                     }
                 }
             } catch (e) {}
+
+            try {
+                const rawTesti = localStorage.getItem(ADMIN_STORAGE_KEYS.TESTIMONIALS);
+                if (rawTesti) {
+                    const parsedTesti = JSON.parse(rawTesti);
+                    if (Array.isArray(parsedTesti) && parsedTesti.length > 0) {
+                        publicTestimonials = parsedTesti;
+                    }
+                }
+            } catch (e) {}
         }
 
         function getEffectiveCloudApiUrl() {
@@ -2088,6 +2310,7 @@
             renderServicesGrid();
             renderPortfolioFilterBar();
             filterPortfolio(currentFilter);
+            renderTestimonialsSlider();
             filterContentPosts(currentContentFilter);
             refreshScrollRevealElements();
         }
@@ -2159,6 +2382,7 @@
             portfolioVisibleLimit = getInitialPortfolioLimit();
             rerenderPublicSections();
             bindLightboxInteractions();
+            bindTestimonialSwipe();
             syncFromCloud();
 
             window.addEventListener('resize', function() {
@@ -2167,6 +2391,7 @@
                     lastIsDesktopGrid = nowDesktop;
                     portfolioVisibleLimit = getInitialPortfolioLimit();
                     renderPortfolioCardsOnly();
+                    renderTestimonialsSlider();
                 }
             });
         }
