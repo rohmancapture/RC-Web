@@ -100,10 +100,59 @@
             transform: translateY(-1px);
         }
 
-        /* Smooth Button & Navigation Transitions */
+        /* Soft & Smooth Animations for Buttons, Cards & Modals */
         .pill-btn, .sidebar-item, .filter-pill, .setting-tab-pill {
-            transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                        background-color 0.28s ease,
+                        color 0.28s ease,
+                        border-color 0.28s ease,
+                        box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1);
         }
+        .pill-btn:hover {
+            transform: translateY(-2px);
+        }
+        .pill-btn:active {
+            transform: scale(0.97);
+        }
+        .sidebar-item:hover:not(.active) {
+            transform: translateX(4px);
+        }
+        .soft-card-hover {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.3s ease,
+                        box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .soft-card-hover:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 32px -12px rgba(243, 139, 28, 0.18);
+        }
+        @keyframes modalPopIn {
+            from {
+                opacity: 0;
+                transform: translateY(14px) scale(0.97);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        .modal-soft-enter {
+            animation: modalPopIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes itemFadeSlide {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .item-soft-enter {
+            animation: itemFadeSlide 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
 
         .sidebar-item.active {
             background-color: var(--accent, #F38B1C) !important;
@@ -491,70 +540,91 @@
                     </div>
                 </div>
 
-                <!-- 5 PRIMARY NAVIGATION BUTTONS -->
-                <nav class="space-y-2" aria-label="Menu Utama Dashboard Admin">
-                    <div class="px-3 text-[11px] font-soft font-bold uppercase tracking-wider text-zinc-500 mb-2">
-                        Menu Utama
+                <!-- CLASSIFIED NAVIGATION MENU -->
+                <nav class="space-y-4" aria-label="Menu Utama Dashboard Admin">
+                    <!-- Grup 1: Overview -->
+                    <div class="space-y-1.5">
+                        <div class="px-3 text-[10px] font-soft font-bold uppercase tracking-widest text-zinc-500">
+                            Overview
+                        </div>
+                        <button
+                            onclick="switchSection('ringkasan')"
+                            data-nav="ringkasan"
+                            class="sidebar-item active w-full flex items-center gap-3.5 px-4 py-2.5 rounded-full text-sm font-semibold text-zinc-300 hover:bg-rcCard hover:text-white cursor-pointer"
+                        >
+                            <i class="fa-solid fa-chart-pie w-4 text-center text-rcOrange"></i>
+                            <span>Ringkasan</span>
+                        </button>
                     </div>
 
-                    <!-- 1. Ringkasan -->
-                    <button
-                        onclick="switchSection('ringkasan')"
-                        data-nav="ringkasan"
-                        class="sidebar-item active w-full flex items-center gap-3.5 px-4 py-3 rounded-full text-sm font-semibold text-zinc-300 hover:bg-rcCard hover:text-white cursor-pointer"
-                    >
-                        <i class="fa-solid fa-chart-pie w-4 text-center text-rcOrange"></i>
-                        <span>Ringkasan</span>
-                    </button>
+                    <!-- Grup 2: Konten & Etalase -->
+                    <div class="space-y-1.5 pt-2 border-t border-rcBorder/70">
+                        <div class="px-3 text-[10px] font-soft font-bold uppercase tracking-widest text-zinc-500">
+                            Konten & Etalase
+                        </div>
+                        <button
+                            onclick="switchSection('teks-profil')"
+                            data-nav="teks-profil"
+                            class="sidebar-item w-full flex items-center gap-3.5 px-4 py-2.5 rounded-full text-sm font-semibold text-zinc-300 hover:bg-rcCard hover:text-white cursor-pointer"
+                        >
+                            <i class="fa-solid fa-pen-nib w-4 text-center text-rcOrange"></i>
+                            <span>Teks & Profil</span>
+                        </button>
 
-                    <!-- 2. Teks & Profil -->
-                    <button
-                        onclick="switchSection('teks-profil')"
-                        data-nav="teks-profil"
-                        class="sidebar-item w-full flex items-center gap-3.5 px-4 py-3 rounded-full text-sm font-semibold text-zinc-300 hover:bg-rcCard hover:text-white cursor-pointer"
-                    >
-                        <i class="fa-solid fa-pen-nib w-4 text-center text-rcOrange"></i>
-                        <span>Teks & Profil</span>
-                    </button>
+                        <button
+                            onclick="switchSection('portofolio')"
+                            data-nav="portofolio"
+                            class="sidebar-item w-full flex items-center justify-between px-4 py-2.5 rounded-full text-sm font-semibold text-zinc-300 hover:bg-rcCard hover:text-white cursor-pointer"
+                        >
+                            <span class="flex items-center gap-3.5">
+                                <i class="fa-solid fa-images w-4 text-center text-rcOrange"></i>
+                                <span>Portofolio</span>
+                            </span>
+                            <span id="sidebarPortfolioBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-[11px] font-bold">6</span>
+                        </button>
 
-                    <!-- 3. Portofolio -->
-                    <button
-                        onclick="switchSection('portofolio')"
-                        data-nav="portofolio"
-                        class="sidebar-item w-full flex items-center justify-between px-4 py-3 rounded-full text-sm font-semibold text-zinc-300 hover:bg-rcCard hover:text-white cursor-pointer"
-                    >
-                        <span class="flex items-center gap-3.5">
-                            <i class="fa-solid fa-images w-4 text-center text-rcOrange"></i>
-                            <span>Portofolio</span>
-                        </span>
-                        <span id="sidebarPortfolioBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-[11px] font-bold">6</span>
-                    </button>
+                        <button
+                            onclick="switchSection('testimoni')"
+                            data-nav="testimoni"
+                            class="sidebar-item w-full flex items-center justify-between px-4 py-2.5 rounded-full text-sm font-semibold text-zinc-300 hover:bg-rcCard hover:text-white cursor-pointer"
+                        >
+                            <span class="flex items-center gap-3.5">
+                                <i class="fa-solid fa-star w-4 text-center text-rcOrange"></i>
+                                <span>Testimoni Klien</span>
+                            </span>
+                            <span id="sidebarTestimonialsBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-[11px] font-bold">5</span>
+                        </button>
 
-                    <!-- 4. Konten & Video -->
-                    <button
-                        onclick="switchSection('konten')"
-                        data-nav="konten"
-                        class="sidebar-item w-full flex items-center justify-between px-4 py-3 rounded-full text-sm font-semibold text-zinc-300 hover:bg-rcCard hover:text-white cursor-pointer"
-                    >
-                        <span class="flex items-center gap-3.5">
-                            <i class="fa-solid fa-clapperboard w-4 text-center text-rcOrange"></i>
-                            <span>Konten & Video</span>
-                        </span>
-                        <span id="sidebarContentBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-[11px] font-bold">6</span>
-                    </button>
+                        <button
+                            onclick="switchSection('konten')"
+                            data-nav="konten"
+                            class="sidebar-item w-full flex items-center justify-between px-4 py-2.5 rounded-full text-sm font-semibold text-zinc-300 hover:bg-rcCard hover:text-white cursor-pointer"
+                        >
+                            <span class="flex items-center gap-3.5">
+                                <i class="fa-solid fa-clapperboard w-4 text-center text-rcOrange"></i>
+                                <span>Konten & Video</span>
+                            </span>
+                            <span id="sidebarContentBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-[11px] font-bold">6</span>
+                        </button>
+                    </div>
 
-                    <!-- 5. Setting -->
-                    <button
-                        onclick="switchSection('setting')"
-                        data-nav="setting"
-                        class="sidebar-item w-full flex items-center justify-between px-4 py-3 rounded-full text-sm font-semibold text-zinc-300 hover:bg-rcCard hover:text-white cursor-pointer"
-                    >
-                        <span class="flex items-center gap-3.5">
-                            <i class="fa-solid fa-gear w-4 text-center text-rcOrange"></i>
-                            <span>Setting</span>
-                        </span>
-                        <span class="w-2 h-2 rounded-full bg-rcOrange/70"></span>
-                    </button>
+                    <!-- Grup 3: Sistem -->
+                    <div class="space-y-1.5 pt-2 border-t border-rcBorder/70">
+                        <div class="px-3 text-[10px] font-soft font-bold uppercase tracking-widest text-zinc-500">
+                            Sistem & Pengaturan
+                        </div>
+                        <button
+                            onclick="switchSection('setting')"
+                            data-nav="setting"
+                            class="sidebar-item w-full flex items-center justify-between px-4 py-2.5 rounded-full text-sm font-semibold text-zinc-300 hover:bg-rcCard hover:text-white cursor-pointer"
+                        >
+                            <span class="flex items-center gap-3.5">
+                                <i class="fa-solid fa-gear w-4 text-center text-rcOrange"></i>
+                                <span>Setting</span>
+                            </span>
+                            <span class="w-2 h-2 rounded-full bg-rcOrange/70"></span>
+                        </button>
+                    </div>
                 </nav>
             </div>
 
@@ -651,37 +721,63 @@
                             </p>
                         </div>
 
-                        <!-- Quick Action Shortcuts -->
-                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 pt-1">
-                            <button
-                                onclick="openAddPortfolioModal()"
-                                style="background-color: var(--accent, #F38B1C); color: #010101;"
-                                class="btn-orange-solid pill-btn w-full px-4 py-3 rounded-full bg-rcOrange hover:bg-rcOrangeHover text-rcBlack font-bold text-xs shadow-orange-glow flex items-center justify-center gap-2 cursor-pointer"
-                            >
-                                <i class="fa-solid fa-plus"></i>
-                                <span>+ Tambah Karya Baru</span>
-                            </button>
-                            <button
-                                onclick="openAddContentModal()"
-                                class="pill-btn w-full px-4 py-3 rounded-full bg-rcCard hover:bg-[#191919] text-rcOrangeLight border border-rcOrange/45 hover:border-rcOrange font-bold text-xs flex items-center justify-center gap-2 cursor-pointer"
-                            >
-                                <i class="fa-solid fa-newspaper text-rcOrange"></i>
-                                <span>+ Tambah Konten / Video</span>
-                            </button>
-                            <button
-                                onclick="switchSection('teks-profil')"
-                                class="pill-btn w-full px-4 py-3 rounded-full bg-rcCard hover:bg-[#191919] text-white border border-rcBorderHover font-semibold text-xs flex items-center justify-center gap-2 cursor-pointer"
-                            >
-                                <i class="fa-solid fa-pen-to-square text-rcOrange"></i>
-                                <span>Edit Teks Hero</span>
-                            </button>
-                            <button
-                                onclick="switchSection('setting')"
-                                class="pill-btn w-full px-4 py-3 rounded-full bg-rcCard hover:bg-[#191919] text-white border border-rcBorderHover font-semibold text-xs flex items-center justify-center gap-2 cursor-pointer"
-                            >
-                                <i class="fa-solid fa-gear text-rcOrange"></i>
-                                <span>Buka Setting</span>
-                            </button>
+                        <!-- Classified Quick Action Shortcuts -->
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 pt-2 border-t border-rcBorder/70">
+                            <!-- Klasifikasi A: Tambah Konten Baru -->
+                            <div class="lg:col-span-7 p-4 rounded-2xl bg-rcCard/60 border border-rcBorder space-y-2.5">
+                                <div class="text-[11px] font-soft font-bold uppercase tracking-wider text-rcOrangeLight flex items-center gap-1.5">
+                                    <i class="fa-solid fa-circle-plus text-[10px]"></i>
+                                    <span>Aksi Tambah Konten Baru</span>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                                    <button
+                                        onclick="openAddPortfolioModal()"
+                                        style="background-color: var(--accent, #F38B1C); color: #010101;"
+                                        class="btn-orange-solid pill-btn w-full px-3.5 py-2.5 rounded-full bg-rcOrange hover:bg-rcOrangeHover text-rcBlack font-bold text-xs shadow-orange-glow flex items-center justify-center gap-1.5 cursor-pointer"
+                                    >
+                                        <i class="fa-solid fa-images"></i>
+                                        <span>+ Karya Baru</span>
+                                    </button>
+                                    <button
+                                        onclick="openAddTestimonialModal()"
+                                        class="pill-btn w-full px-3.5 py-2.5 rounded-full bg-rcSurface hover:bg-[#191919] text-rcOrangeLight border border-rcOrange/45 hover:border-rcOrange font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer"
+                                    >
+                                        <i class="fa-solid fa-star text-rcOrange"></i>
+                                        <span>+ Testimoni</span>
+                                    </button>
+                                    <button
+                                        onclick="openAddContentModal()"
+                                        class="pill-btn w-full px-3.5 py-2.5 rounded-full bg-rcSurface hover:bg-[#191919] text-rcOrangeLight border border-rcOrange/45 hover:border-rcOrange font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer"
+                                    >
+                                        <i class="fa-solid fa-newspaper text-rcOrange"></i>
+                                        <span>+ Artikel/Video</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Klasifikasi B: Pengaturan & Teks -->
+                            <div class="lg:col-span-5 p-4 rounded-2xl bg-rcCard/60 border border-rcBorder space-y-2.5">
+                                <div class="text-[11px] font-soft font-bold uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-sliders text-[10px] text-rcOrange"></i>
+                                    <span>Edit Profil & Sistem</span>
+                                </div>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <button
+                                        onclick="switchSection('teks-profil')"
+                                        class="pill-btn w-full px-3.5 py-2.5 rounded-full bg-rcSurface hover:bg-[#191919] text-white border border-rcBorderHover font-semibold text-xs flex items-center justify-center gap-1.5 cursor-pointer"
+                                    >
+                                        <i class="fa-solid fa-pen-to-square text-rcOrange"></i>
+                                        <span>Teks Hero</span>
+                                    </button>
+                                    <button
+                                        onclick="switchSection('setting')"
+                                        class="pill-btn w-full px-3.5 py-2.5 rounded-full bg-rcSurface hover:bg-[#191919] text-white border border-rcBorderHover font-semibold text-xs flex items-center justify-center gap-1.5 cursor-pointer"
+                                    >
+                                        <i class="fa-solid fa-gear text-rcOrange"></i>
+                                        <span>Setting</span>
+                                    </button>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
@@ -698,7 +794,7 @@
                             <div>
                                 <div id="statTotalPortfolio" class="text-3xl font-bold text-white">6</div>
                                 <p class="text-xs text-zinc-400 mt-1 font-sans">
-                                    Galeri aktif • <span id="statTotalContentInline" class="text-rcOrange font-bold">6 Artikel/Video</span>
+                                    Galeri • <span id="statTotalTestiInline" class="text-rcOrangeLight font-bold">5 Testimoni</span> • <span id="statTotalContentInline" class="text-rcOrange font-bold">6 Konten</span>
                                 </p>
                             </div>
                         </div>
@@ -1033,6 +1129,67 @@
 
                     <!-- Responsive Portfolio Cards Grid -->
                     <div id="adminPortfolioGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Rendered dynamically -->
+                    </div>
+                </section>
+
+                <!-- =====================================================
+                     SECTION 3A: KELOLA TESTIMONI KLIEN (OUR CLIENT HAPPY)
+                ====================================================== -->
+                <section id="section-testimoni" class="hidden section-animate space-y-7">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-rcSurface border border-rcBorder rounded-3xl p-6 sm:p-7">
+                        <div class="space-y-1">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rcOrange/15 text-rcOrangeLight text-xs font-bold">
+                                <i class="fa-solid fa-star"></i> Our Client Happy • Sinkron index.html
+                            </div>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white">Kelola Testimoni Klien</h2>
+                            <p class="text-xs sm:text-sm text-rcMuted font-sans">
+                                Tambah, edit, atur urutan tampil, atau hapus ulasan klien yang tampil di bagian "Our Client Happy" pada halaman utama.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                            <button
+                                type="button"
+                                onclick="openPublicPreviewModal()"
+                                class="pill-btn px-5 py-3.5 rounded-full bg-rcCard hover:bg-[#191919] text-zinc-200 hover:text-rcOrange border border-rcBorderHover font-bold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer"
+                            >
+                                <i class="fa-solid fa-eye text-rcOrange"></i>
+                                <span>Lihat di Preview</span>
+                            </button>
+                            <button
+                                type="button"
+                                onclick="openAddTestimonialModal()"
+                                style="background-color: var(--accent, #F38B1C); color: #010101;"
+                                class="btn-orange-solid pill-btn px-6 py-3.5 rounded-full bg-rcOrange hover:bg-rcOrangeHover text-rcBlack font-bold text-sm shadow-orange-glow flex items-center justify-center gap-2 cursor-pointer"
+                            >
+                                <i class="fa-solid fa-plus"></i>
+                                <span>+ Tambah Testimoni Klien</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Classified Filter Pills & Search Toolbar for Testimonials -->
+                    <div class="bg-rcSurface border border-rcBorder rounded-3xl p-4 sm:p-5 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+                        <div id="adminTestimonialFilterBar" class="flex flex-wrap items-center gap-2">
+                            <!-- Rendered dynamically -->
+                        </div>
+
+                        <div class="relative w-full xl:w-72">
+                            <span class="absolute inset-y-0 left-4 flex items-center text-zinc-400">
+                                <i class="fa-solid fa-magnifying-glass text-xs"></i>
+                            </span>
+                            <input
+                                type="text"
+                                id="testimonialSearchInput"
+                                oninput="renderAdminTestimonialsGrid()"
+                                placeholder="Cari nama klien atau isi ulasan..."
+                                class="w-full pl-10 pr-4 py-2.5 rounded-full bg-rcCard border border-rcBorderHover text-white placeholder-zinc-500 text-xs sm:text-sm focus:outline-none focus:border-rcOrange transition"
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Responsive Testimonials Cards Grid -->
+                    <div id="adminTestimonialsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                         <!-- Rendered dynamically -->
                     </div>
                 </section>
@@ -2041,6 +2198,138 @@
     </div>
 
     <!-- =========================================================
+         MODAL C2: ADD / EDIT CLIENT TESTIMONIAL
+    ========================================================== -->
+    <div id="testimonialFormModal" onclick="if(event.target===this) closeTestimonialModal()" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+        <div class="modal-soft-enter w-full max-w-xl bg-rcSurface border border-rcBorderHover rounded-3xl p-6 sm:p-8 shadow-panel-dark my-8">
+            <div class="flex items-center justify-between pb-4 mb-5 border-b border-rcBorder">
+                <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-2xl bg-rcOrange/15 border border-rcOrange/40 text-rcOrange flex items-center justify-center">
+                        <i id="testimonialModalIcon" class="fa-solid fa-star"></i>
+                    </span>
+                    <div>
+                        <h3 id="testimonialModalTitle" class="text-lg sm:text-xl font-bold text-white">Tambah Testimoni Klien</h3>
+                        <p class="text-xs text-rcMuted font-sans">Langsung sinkron ke slider "Our Client Happy" di index.html</p>
+                    </div>
+                </div>
+                <button
+                    type="button"
+                    onclick="closeTestimonialModal()"
+                    class="pill-btn w-9 h-9 rounded-full bg-rcCard hover:bg-white/10 text-zinc-400 hover:text-white flex items-center justify-center cursor-pointer"
+                >
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form onsubmit="saveTestimonialItem(event)" class="space-y-4">
+                <input type="hidden" id="testimonialItemId" value="">
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="testimonialNameInput" class="block text-xs font-soft font-bold text-zinc-300 mb-1.5">
+                            Nama Klien / Pasangan *
+                        </label>
+                        <input
+                            type="text"
+                            id="testimonialNameInput"
+                            required
+                            placeholder="Contoh: Dimas & Nabila"
+                            class="w-full px-4 py-3 rounded-2xl bg-rcCard border border-rcBorderHover text-white text-sm focus:outline-none focus:border-rcOrange transition"
+                        >
+                    </div>
+
+                    <div>
+                        <label for="testimonialCategorySelect" class="block text-xs font-soft font-bold text-zinc-300 mb-1.5">
+                            Kategori Sesi *
+                        </label>
+                        <select
+                            id="testimonialCategorySelect"
+                            onchange="syncTestimonialSessionPlaceholder()"
+                            class="w-full px-4 py-3 rounded-2xl bg-rcCard border border-rcBorderHover text-white text-sm focus:outline-none focus:border-rcOrange transition"
+                        >
+                            <!-- Rendered dynamically -->
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="sm:col-span-2">
+                        <label for="testimonialLocationInput" class="block text-xs font-soft font-bold text-zinc-300 mb-1.5">
+                            Lokasi / Keterangan Sesi *
+                        </label>
+                        <input
+                            type="text"
+                            id="testimonialLocationInput"
+                            required
+                            placeholder="Contoh: Taman Ria Rio, Jakarta Timur"
+                            class="w-full px-4 py-3 rounded-2xl bg-rcCard border border-rcBorderHover text-white text-sm focus:outline-none focus:border-rcOrange transition"
+                        >
+                    </div>
+
+                    <div>
+                        <label for="testimonialPositionInput" class="block text-xs font-soft font-bold text-zinc-300 mb-1.5">
+                            Urutan Tampil (#)
+                        </label>
+                        <input
+                            type="number"
+                            id="testimonialPositionInput"
+                            min="1"
+                            value="1"
+                            class="w-full px-4 py-3 rounded-2xl bg-rcCard border border-rcOrange/45 text-rcOrangeLight font-bold text-sm focus:outline-none focus:border-rcOrange transition"
+                        >
+                    </div>
+                </div>
+
+                <div>
+                    <label for="testimonialQuoteInput" class="block text-xs font-soft font-bold text-zinc-300 mb-1.5">
+                        Isi Testimoni / Cerita Pengalaman Klien *
+                    </label>
+                    <textarea
+                        id="testimonialQuoteInput"
+                        rows="4"
+                        required
+                        placeholder="Tulis ulasan jujur atau kesan klien setelah sesi foto bersama Rohman Capture..."
+                        class="w-full px-4 py-3 rounded-2xl bg-rcCard border border-rcBorderHover text-white text-sm focus:outline-none focus:border-rcOrange transition"
+                    ></textarea>
+                </div>
+
+                <!-- Live Card Preview inside Modal -->
+                <div class="p-4 rounded-2xl bg-rcBlack/80 border border-rcBorder space-y-2">
+                    <div class="flex items-center justify-between text-[11px] text-zinc-400 font-soft">
+                        <span><i class="fa-solid fa-eye text-rcOrange mr-1"></i>Preview Tampilan Kartu Publik</span>
+                        <span class="text-rcOrange">★★★★★</span>
+                    </div>
+                    <p id="testimonialLiveQuotePreview" class="text-xs text-zinc-300 italic line-clamp-2">
+                        "Ulasan klien akan tampil di sini..."
+                    </p>
+                    <div class="text-xs font-bold text-white">
+                        <span id="testimonialLiveNamePreview">Nama Klien</span>
+                        <span class="text-rcOrangeLight font-normal ml-1.5" id="testimonialLiveSessionPreview">• Prewedding • Lokasi</span>
+                    </div>
+                </div>
+
+                <div class="pt-3 border-t border-rcBorder flex items-center justify-end gap-3">
+                    <button
+                        type="button"
+                        onclick="closeTestimonialModal()"
+                        class="pill-btn px-5 py-3 rounded-full bg-rcCard hover:bg-white/10 text-zinc-300 text-xs font-bold cursor-pointer"
+                    >
+                        Batal
+                    </button>
+                    <button
+                        type="submit"
+                        style="background-color: var(--accent, #F38B1C); color: #010101;"
+                        class="btn-orange-solid pill-btn px-6 py-3 rounded-full bg-rcOrange text-rcBlack font-bold text-xs sm:text-sm shadow-orange-glow inline-flex items-center gap-2 cursor-pointer"
+                    >
+                        <i class="fa-solid fa-check"></i>
+                        <span id="testimonialSaveBtnText">Simpan Testimoni</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =========================================================
          MODAL D: CONFIRMATION DIALOG
     ========================================================== -->
     <div id="confirmActionModal" class="fixed inset-0 z-[70] hidden bg-black/90 backdrop-blur-md flex items-center justify-center p-4">
@@ -2145,6 +2434,20 @@
                     <div id="previewGalleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
                 </div>
 
+                <!-- Simulated Our Client Happy (Testimonials) Section -->
+                <div class="space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h4 class="text-xl font-bold text-white">Our Client <span class="text-rcOrange">Happy</span></h4>
+                            <p class="text-xs text-zinc-400 font-sans">Testimoni klien yang tampil di halaman utama index.html</p>
+                        </div>
+                        <span id="previewTestimonialsCountBadge" class="px-3 py-1 rounded-full bg-rcOrange/15 text-rcOrangeLight text-xs font-bold">
+                            5 Testimoni Aktif
+                        </span>
+                    </div>
+                    <div id="previewTestimonialsGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
+                </div>
+
                 <!-- Simulated Jurnal, Tips & Video BTS Section -->
                 <div class="space-y-4">
                     <div class="flex flex-wrap items-center justify-between gap-2">
@@ -2224,10 +2527,12 @@
             CONTENT: 'rc_admin_site_content_v2',
             PORTFOLIO: 'rc_admin_portfolio_v2',
             CONTENT_POSTS: 'rc_admin_content_posts_v2',
+            TESTIMONIALS: 'rc_admin_testimonials_v2',
             SETTINGS: 'rc_admin_settings_v2',
             CATEGORIES: 'rc_admin_categories_v2',
             UNLOCKED: 'rc_admin_portal_unlocked'
         };
+        const PUBLIC_CLOUD_CACHE_KEY = 'rc_public_cloud_cache_v1';
 
         const DEFAULT_CATEGORIES = ['Prewedding', 'Wisuda', 'Event', 'Engagement'];
         const DEFAULT_CATEGORY_ICONS = {
@@ -2434,6 +2739,49 @@
             }
         ];
 
+        const DEFAULT_TESTIMONIALS = [
+            {
+                id: 'testi-1',
+                name: 'Dimas & Nabila',
+                category: 'Prewedding',
+                location: 'Taman Ria Rio',
+                session: 'Prewedding • Taman Ria Rio',
+                quote: 'Awalnya gue sama pasangan kaku banget kalau difoto, tapi Bang Rohman ngarahinnya santai kayak lagi nongkrong bareng. Hasilnya natural dan tone warnanya hangat banget!'
+            },
+            {
+                id: 'testi-2',
+                name: 'Alya, S.Psi',
+                category: 'Wisuda',
+                location: 'UNJ Rawamangun',
+                session: 'Wisuda • UNJ Rawamangun',
+                quote: 'Sabar banget ngarahin foto bareng keluarga besar dan sahabat kampus. File editannya juga cepat selesai dan semua ekspresi candid-nya dapet banget.'
+            },
+            {
+                id: 'testi-3',
+                name: 'Reza & Fira',
+                category: 'Engagement',
+                location: 'Duren Sawit',
+                session: 'Engagement • Duren Sawit',
+                quote: 'Dokumentasi acara lamaran kami rapi banget dari awal sampai akhir. Detail seserahan, momen tukar cincin, sampai foto keluarga semuanya tertangkap dengan hangat.'
+            },
+            {
+                id: 'testi-4',
+                name: 'Hendra Prakoso',
+                category: 'Event',
+                location: 'Gathering Jakarta Timur',
+                session: 'Event • Gathering Jakarta Timur',
+                quote: 'Komunikatif, datang tepat waktu, dan paham angle-angle penting selama acara berlangsung. Sangat direkomendasikan buat dokumentasi event maupun personal!'
+            },
+            {
+                id: 'testi-5',
+                name: 'Raka & Nadya',
+                category: 'Prewedding',
+                location: 'Hutan Kota Jakarta',
+                session: 'Prewedding • Hutan Kota Jakarta',
+                quote: 'Bener-bener dibantu dari diskusi outfit sampai pemilihan jam cahaya terbaik. Hasil fotonya timeless dan bikin kami senyum-senyum sendiri tiap lihat galerinya.'
+            }
+        ];
+
         const DEFAULT_SETTINGS = {
             ownerName: "Rohman",
             pin: "123456",
@@ -2466,10 +2814,12 @@
         let siteContent = { ...DEFAULT_SITE_CONTENT, services: JSON.parse(JSON.stringify(DEFAULT_SERVICES)) };
         let portfolioItems = [...DEFAULT_PORTFOLIO_ITEMS];
         let contentPosts = [...DEFAULT_CONTENT_POSTS];
+        let testimonialsList = [...DEFAULT_TESTIMONIALS];
         let adminSettings = { ...DEFAULT_SETTINGS };
         let portfolioCategories = [...DEFAULT_CATEGORIES];
         let categoryIcons = { ...DEFAULT_CATEGORY_ICONS };
         let currentAdminFilter = 'All';
+        let currentTestimonialFilter = 'All';
         let currentContentFilter = 'All';
         let currentPreviewFilter = 'All';
         let portfolioOrderBackup = null;
@@ -2613,6 +2963,16 @@
             } catch (e) {}
 
             try {
+                const rawTesti = localStorage.getItem(STORAGE_KEYS.TESTIMONIALS);
+                if (rawTesti) {
+                    const parsedTesti = JSON.parse(rawTesti);
+                    if (Array.isArray(parsedTesti)) {
+                        testimonialsList = parsedTesti.map(normalizeTestimonialRecord);
+                    }
+                }
+            } catch (e) {}
+
+            try {
                 const rawSettings = localStorage.getItem(STORAGE_KEYS.SETTINGS);
                 if (rawSettings) {
                     const parsedSettings = JSON.parse(rawSettings);
@@ -2643,6 +3003,7 @@
             hasLocalUserEdits = true;
             try {
                 localStorage.setItem(STORAGE_KEYS.CONTENT, JSON.stringify(siteContent));
+                syncPublicLocalCache();
             } catch (e) {}
             scheduleCloudSync();
         }
@@ -2651,6 +3012,7 @@
             hasLocalUserEdits = true;
             try {
                 localStorage.setItem(STORAGE_KEYS.PORTFOLIO, JSON.stringify(portfolioItems));
+                syncPublicLocalCache();
             } catch (e) {}
             scheduleCloudSync();
         }
@@ -2659,7 +3021,69 @@
             hasLocalUserEdits = true;
             try {
                 localStorage.setItem(STORAGE_KEYS.CONTENT_POSTS, JSON.stringify(contentPosts));
+                syncPublicLocalCache();
             } catch (e) {}
+            scheduleCloudSync();
+        }
+
+        function normalizeTestimonialRecord(item) {
+            const rawSession = String(item.session || '').trim();
+            let cat = String(item.category || '').trim();
+            let loc = String(item.location || '').trim();
+            if ((!cat || !loc) && rawSession.includes('•')) {
+                const parts = rawSession.split('•').map(s => s.trim());
+                if (!cat && parts[0]) cat = parts[0];
+                if (!loc && parts[1]) loc = parts[1];
+            }
+            if (!cat) cat = portfolioCategories[0] || 'Prewedding';
+            if (!loc) loc = rawSession || 'Jakarta Timur';
+            const computedSession = rawSession || `${cat} • ${loc}`;
+            return {
+                id: item.id || ('testi-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6)),
+                name: String(item.name || '').trim(),
+                category: cat,
+                location: loc,
+                session: computedSession,
+                quote: String(item.quote || '').trim()
+            };
+        }
+
+        function syncPublicLocalCache() {
+            try {
+                const existingRaw = localStorage.getItem(PUBLIC_CLOUD_CACHE_KEY);
+                const cached = existingRaw ? JSON.parse(existingRaw) : {};
+                cached.status = 'ok';
+                cached.hasCloudData = true;
+                cached.siteContent = siteContent;
+                cached.portfolioItems = portfolioItems;
+                cached.contentPosts = contentPosts;
+                cached.testimonials = testimonialsList;
+                cached.categories = portfolioCategories;
+                cached.categoryIcons = categoryIcons;
+                cached.publicSettings = {
+                    ownerName: adminSettings.ownerName,
+                    whatsappNumber: adminSettings.whatsappNumber,
+                    waTemplate: adminSettings.waTemplate,
+                    bookingStatus: adminSettings.bookingStatus,
+                    floatingWaEnabled: adminSettings.floatingWaEnabled,
+                    floatingWaText: adminSettings.floatingWaText || 'Chat WhatsApp',
+                    floatingWaMessage: adminSettings.floatingWaMessage || 'Halo Bang Rohman (Rohman Capture), gue mau tanya jadwal sesi foto nih!',
+                    accentColor: adminSettings.accentColor,
+                    customLogo: adminSettings.customLogo,
+                    metaTitle: adminSettings.metaTitle,
+                    metaDescription: adminSettings.metaDescription,
+                    instagramHandle: adminSettings.instagramHandle
+                };
+                localStorage.setItem(PUBLIC_CLOUD_CACHE_KEY, JSON.stringify(cached));
+            } catch (e) {}
+        }
+
+        function persistTestimonials() {
+            hasLocalUserEdits = true;
+            try {
+                localStorage.setItem(STORAGE_KEYS.TESTIMONIALS, JSON.stringify(testimonialsList));
+            } catch (e) {}
+            syncPublicLocalCache();
             scheduleCloudSync();
         }
 
@@ -2679,6 +3103,7 @@
             adminSettings.recoveryKey = getEffectiveRecoveryKey();
             try {
                 localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(adminSettings));
+                syncPublicLocalCache();
             } catch (e) {}
             scheduleCloudSync();
         }
@@ -3035,6 +3460,10 @@
                 title: 'Kelola Portofolio',
                 subtitle: 'Tambah, edit, dan atur slide foto pada setiap kategori karya'
             },
+            'testimoni': {
+                title: 'Testimoni Klien (Our Client Happy)',
+                subtitle: 'Kelola ulasan klien yang tampil sinkron pada slider halaman utama'
+            },
             'konten': {
                 title: 'Konten, Artikel & Video',
                 subtitle: 'Publikasikan panduan foto, tips klien, dan video Behind The Scenes'
@@ -3046,7 +3475,7 @@
         };
 
         function switchSection(sectionKey) {
-            ['ringkasan', 'teks-profil', 'portofolio', 'konten', 'setting'].forEach(key => {
+            ['ringkasan', 'teks-profil', 'portofolio', 'testimoni', 'konten', 'setting'].forEach(key => {
                 const sec = document.getElementById(`section-${key}`);
                 if (sec) {
                     if (key === sectionKey) {
@@ -3105,6 +3534,7 @@
             populateSettingsForm();
             renderCategoryUI();
             renderAdminPortfolioGrid();
+            renderAdminTestimonialsGrid();
             renderAdminContentGrid();
             renderOverviewStats();
         }
@@ -3129,8 +3559,12 @@
         function renderOverviewStats() {
             document.getElementById('statTotalPortfolio').textContent = portfolioItems.length;
             document.getElementById('sidebarPortfolioBadge').textContent = portfolioItems.length;
+            const sideTestiBadge = document.getElementById('sidebarTestimonialsBadge');
+            if (sideTestiBadge) sideTestiBadge.textContent = testimonialsList.length;
             document.getElementById('sidebarContentBadge').textContent = contentPosts.length;
-            document.getElementById('statTotalContentInline').textContent = `${contentPosts.length} Artikel/Video`;
+            const statTestiInline = document.getElementById('statTotalTestiInline');
+            if (statTestiInline) statTestiInline.textContent = `${testimonialsList.length} Testimoni`;
+            document.getElementById('statTotalContentInline').textContent = `${contentPosts.length} Konten`;
             document.getElementById('statWhatsappNumber').textContent = adminSettings.whatsappNumber || '089640047789';
             document.getElementById('statBookingStatusText').textContent = adminSettings.bookingStatus || 'Open Booking 2026/2027';
 
@@ -4011,6 +4445,319 @@
         }
 
         // ---------------------------------------------------------
+        // 5B. TESTIMONI KLIEN MANAGER (SINKRON DENGAN INDEX.HTML)
+        // ---------------------------------------------------------
+        function setAdminTestimonialFilter(cat) {
+            currentTestimonialFilter = cat;
+            renderAdminTestimonialsGrid();
+        }
+
+        function renderAdminTestimonialsFilterBar() {
+            const bar = document.getElementById('adminTestimonialFilterBar');
+            if (!bar) return;
+
+            const allCount = testimonialsList.length;
+            let html = `
+                <button
+                    type="button"
+                    onclick="setAdminTestimonialFilter('All')"
+                    class="filter-pill ${currentTestimonialFilter === 'All' ? 'active' : 'text-zinc-300 bg-rcCard hover:text-white'} px-4 py-2 rounded-full text-xs font-bold border border-rcBorderHover flex items-center gap-2 cursor-pointer"
+                >
+                    <span>Semua Ulasan</span>
+                    <span class="px-2 py-0.5 rounded-full bg-white/10 text-[11px]">${allCount}</span>
+                </button>
+            `;
+
+            portfolioCategories.forEach(cat => {
+                const cnt = testimonialsList.filter(t => (t.category || '').toLowerCase() === cat.toLowerCase()).length;
+                const icon = categoryIcons[cat] || 'fa-star';
+                const isAct = currentTestimonialFilter === cat;
+                html += `
+                    <button
+                        type="button"
+                        onclick="setAdminTestimonialFilter('${escapeHtml(cat)}')"
+                        class="filter-pill ${isAct ? 'active' : 'text-zinc-300 bg-rcCard hover:text-white'} px-4 py-2 rounded-full text-xs font-bold border border-rcBorderHover flex items-center gap-2 cursor-pointer"
+                    >
+                        <i class="fa-solid ${escapeHtml(icon)} ${isAct ? '' : 'text-rcOrange'} text-[11px]"></i>
+                        <span>${escapeHtml(cat)}</span>
+                        <span class="px-2 py-0.5 rounded-full bg-white/10 text-[11px]">${cnt}</span>
+                    </button>
+                `;
+            });
+
+            bar.innerHTML = html;
+        }
+
+        function renderAdminTestimonialsGrid() {
+            renderAdminTestimonialsFilterBar();
+            const grid = document.getElementById('adminTestimonialsGrid');
+            if (!grid) return;
+
+            const query = (document.getElementById('testimonialSearchInput')?.value || '').trim().toLowerCase();
+            const isAllOrderMode = currentTestimonialFilter === 'All' && !query;
+            const totalAll = testimonialsList.length;
+
+            const filtered = testimonialsList
+                .map((item, globalIdx) => ({ item, globalIdx }))
+                .filter(({ item }) => {
+                    const matchCat = currentTestimonialFilter === 'All' ||
+                        (item.category || '').toLowerCase() === currentTestimonialFilter.toLowerCase();
+                    const matchQuery = !query ||
+                        (item.name || '').toLowerCase().includes(query) ||
+                        (item.session || '').toLowerCase().includes(query) ||
+                        (item.quote || '').toLowerCase().includes(query);
+                    return matchCat && matchQuery;
+                });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full bg-rcSurface border border-rcBorder rounded-3xl p-10 text-center space-y-3">
+                        <div class="w-12 h-12 rounded-2xl bg-rcOrange/15 text-rcOrange flex items-center justify-center mx-auto text-xl">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <h4 class="text-base font-bold text-white">Belum Ada Testimoni Klien</h4>
+                        <p class="text-xs text-rcMuted font-sans">Klik tombol "+ Tambah Testimoni Klien" untuk menampilkan cerita puas dari klien kamu.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(({ item, globalIdx }, idx) => {
+                const posNum = globalIdx + 1;
+                const isFirst = globalIdx === 0;
+                const isLast = globalIdx === totalAll - 1;
+                const initial = (item.name || 'K').trim().charAt(0).toUpperCase();
+
+                return `
+                    <article
+                        style="animation-delay: ${Math.min(idx * 55, 300)}ms;"
+                        class="item-soft-enter soft-card-hover bg-rcSurface border border-rcBorder hover:border-rcOrange/50 rounded-3xl p-6 flex flex-col justify-between gap-5"
+                    >
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-2">
+                                    <span class="px-3 py-1 rounded-full bg-rcOrange/15 border border-rcOrange/35 text-rcOrangeLight text-[11px] font-bold">
+                                        ${escapeHtml(item.category || 'Klien')}
+                                    </span>
+                                    <span class="text-rcOrange text-xs tracking-wider" title="Rating 5 Bintang">★★★★★</span>
+                                </div>
+
+                                <!-- Tombol Urutan Naik / Turun -->
+                                <div class="flex items-center gap-1 px-2 py-1 rounded-full bg-rcCard border border-rcBorderHover">
+                                    <button
+                                        type="button"
+                                        onclick="moveTestimonialStep(${globalIdx}, -1)"
+                                        ${!isAllOrderMode || isFirst ? 'disabled' : ''}
+                                        title="Geser Lebih Awal"
+                                        class="w-5 h-5 rounded-full bg-white/5 hover:bg-rcOrange text-zinc-300 hover:text-rcBlack disabled:opacity-25 disabled:pointer-events-none text-[10px] flex items-center justify-center transition cursor-pointer"
+                                    >
+                                        ▲
+                                    </button>
+                                    <span class="text-[11px] font-soft font-bold text-rcOrange px-1">#${posNum}</span>
+                                    <button
+                                        type="button"
+                                        onclick="moveTestimonialStep(${globalIdx}, 1)"
+                                        ${!isAllOrderMode || isLast ? 'disabled' : ''}
+                                        title="Geser Berikutnya"
+                                        class="w-5 h-5 rounded-full bg-white/5 hover:bg-rcOrange text-zinc-300 hover:text-rcBlack disabled:opacity-25 disabled:pointer-events-none text-[10px] flex items-center justify-center transition cursor-pointer"
+                                    >
+                                        ▼
+                                    </button>
+                                </div>
+                            </div>
+
+                            <p class="text-xs sm:text-sm text-zinc-300 font-sans leading-relaxed">
+                                "${escapeHtml(item.quote)}"
+                            </p>
+                        </div>
+
+                        <div class="pt-4 border-t border-rcBorder flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <div class="w-9 h-9 rounded-full bg-rcOrange/15 border border-rcOrange/35 text-rcOrangeLight font-soft font-bold text-xs flex items-center justify-center shrink-0">
+                                    ${escapeHtml(initial)}
+                                </div>
+                                <div class="min-w-0">
+                                    <h3 class="text-sm font-bold text-white truncate">${escapeHtml(item.name)}</h3>
+                                    <p class="text-[11px] text-rcOrangeLight font-soft truncate">${escapeHtml(item.session)}</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <button
+                                    type="button"
+                                    onclick="openEditTestimonialModal('${escapeHtml(String(item.id))}')"
+                                    class="pill-btn px-3 py-1.5 rounded-full bg-rcCard hover:bg-rcOrange text-zinc-200 hover:text-rcBlack border border-rcBorderHover hover:border-rcOrange text-xs font-bold flex items-center gap-1.5 cursor-pointer"
+                                >
+                                    <i class="fa-solid fa-pen text-[10px]"></i>
+                                    <span>Edit</span>
+                                </button>
+                                <button
+                                    type="button"
+                                    onclick="confirmDeleteTestimonial('${escapeHtml(String(item.id))}')"
+                                    class="pill-btn w-8 h-8 rounded-full bg-rcCard hover:bg-red-500/20 text-zinc-400 hover:text-red-400 border border-rcBorderHover flex items-center justify-center text-xs cursor-pointer"
+                                    title="Hapus Testimoni"
+                                >
+                                    <i class="fa-solid fa-trash-can"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function moveTestimonialStep(globalIdx, delta) {
+            const targetIdx = globalIdx + delta;
+            if (targetIdx < 0 || targetIdx >= testimonialsList.length) return;
+            const moved = testimonialsList.splice(globalIdx, 1)[0];
+            testimonialsList.splice(targetIdx, 0, moved);
+            persistTestimonials();
+            renderAdminTestimonialsGrid();
+            showToast("Urutan Diperbarui", `Testimoni "${moved.name}" dipindah ke posisi #${targetIdx + 1}.`);
+        }
+
+        function populateTestimonialCategoryOptions(selectedVal) {
+            const sel = document.getElementById('testimonialCategorySelect');
+            if (!sel) return;
+            sel.innerHTML = portfolioCategories.map(cat =>
+                `<option value="${escapeHtml(cat)}">${escapeHtml(cat)}</option>`
+            ).join('');
+            if (selectedVal && portfolioCategories.includes(selectedVal)) {
+                sel.value = selectedVal;
+            }
+        }
+
+        function updateTestimonialLivePreview() {
+            const nameVal = (document.getElementById('testimonialNameInput')?.value || '').trim() || 'Nama Klien';
+            const catVal = (document.getElementById('testimonialCategorySelect')?.value || 'Prewedding').trim();
+            const locVal = (document.getElementById('testimonialLocationInput')?.value || '').trim() || 'Jakarta Timur';
+            const quoteVal = (document.getElementById('testimonialQuoteInput')?.value || '').trim() || 'Ulasan klien akan tampil di sini...';
+
+            const nameEl = document.getElementById('testimonialLiveNamePreview');
+            const sessionEl = document.getElementById('testimonialLiveSessionPreview');
+            const quoteEl = document.getElementById('testimonialLiveQuotePreview');
+            if (nameEl) nameEl.textContent = nameVal;
+            if (sessionEl) sessionEl.textContent = `• ${catVal} • ${locVal}`;
+            if (quoteEl) quoteEl.textContent = `"${quoteVal}"`;
+        }
+
+        function syncTestimonialSessionPlaceholder() {
+            updateTestimonialLivePreview();
+        }
+
+        function openAddTestimonialModal() {
+            document.getElementById('testimonialItemId').value = '';
+            document.getElementById('testimonialModalTitle').textContent = 'Tambah Testimoni Klien';
+            document.getElementById('testimonialModalIcon').className = 'fa-solid fa-star';
+            document.getElementById('testimonialSaveBtnText').textContent = 'Simpan & Sinkronkan';
+            document.getElementById('testimonialNameInput').value = '';
+            document.getElementById('testimonialLocationInput').value = '';
+            document.getElementById('testimonialQuoteInput').value = '';
+            document.getElementById('testimonialPositionInput').value = 1;
+
+            const defaultCat = (currentTestimonialFilter !== 'All' && portfolioCategories.includes(currentTestimonialFilter))
+                ? currentTestimonialFilter
+                : (portfolioCategories[0] || 'Prewedding');
+            populateTestimonialCategoryOptions(defaultCat);
+            updateTestimonialLivePreview();
+
+            document.getElementById('testimonialFormModal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('testimonialNameInput')?.focus(), 80);
+        }
+
+        function openEditTestimonialModal(id) {
+            const idx = testimonialsList.findIndex(t => String(t.id) === String(id));
+            const item = idx !== -1 ? testimonialsList[idx] : null;
+            if (!item) return;
+
+            document.getElementById('testimonialItemId').value = item.id;
+            document.getElementById('testimonialModalTitle').textContent = 'Edit Testimoni Klien';
+            document.getElementById('testimonialModalIcon').className = 'fa-solid fa-pen';
+            document.getElementById('testimonialSaveBtnText').textContent = 'Simpan Perubahan';
+            document.getElementById('testimonialNameInput').value = item.name || '';
+            document.getElementById('testimonialLocationInput').value = item.location || '';
+            document.getElementById('testimonialQuoteInput').value = item.quote || '';
+            document.getElementById('testimonialPositionInput').value = idx + 1;
+
+            populateTestimonialCategoryOptions(item.category || portfolioCategories[0]);
+            updateTestimonialLivePreview();
+
+            document.getElementById('testimonialFormModal').classList.remove('hidden');
+        }
+
+        function closeTestimonialModal() {
+            document.getElementById('testimonialFormModal').classList.add('hidden');
+        }
+
+        function saveTestimonialItem(event) {
+            event.preventDefault();
+            const existingId = document.getElementById('testimonialItemId').value;
+            const name = document.getElementById('testimonialNameInput').value.trim();
+            const category = document.getElementById('testimonialCategorySelect').value || 'Prewedding';
+            const location = document.getElementById('testimonialLocationInput').value.trim();
+            const quote = document.getElementById('testimonialQuoteInput').value.trim();
+            const rawPos = parseInt(document.getElementById('testimonialPositionInput').value || '1', 10);
+            const desiredPos = Math.max(1, isNaN(rawPos) ? 1 : rawPos);
+
+            if (!name || !location || !quote) {
+                showToast("Data Belum Lengkap", "Pastikan nama klien, lokasi sesi, dan isi testimoni sudah terisi.");
+                return;
+            }
+
+            const session = `${category} • ${location}`;
+
+            if (existingId) {
+                const idx = testimonialsList.findIndex(t => String(t.id) === String(existingId));
+                if (idx !== -1) {
+                    const updatedObj = {
+                        ...testimonialsList[idx],
+                        name,
+                        category,
+                        location,
+                        session,
+                        quote
+                    };
+                    testimonialsList.splice(idx, 1);
+                    const insertIdx = Math.min(desiredPos - 1, testimonialsList.length);
+                    testimonialsList.splice(insertIdx, 0, updatedObj);
+                }
+            } else {
+                const newObj = {
+                    id: 'testi-' + Date.now(),
+                    name,
+                    category,
+                    location,
+                    session,
+                    quote
+                };
+                const insertIdx = Math.min(desiredPos - 1, testimonialsList.length);
+                testimonialsList.splice(insertIdx, 0, newObj);
+            }
+
+            persistTestimonials();
+            closeTestimonialModal();
+            renderAdminTestimonialsGrid();
+            renderOverviewStats();
+            showToast("Testimoni Disimpan!", `Testimoni dari "${name}" langsung sinkron ke index.html & Cloud.`);
+        }
+
+        function confirmDeleteTestimonial(id) {
+            const item = testimonialsList.find(t => String(t.id) === String(id));
+            if (!item) return;
+            openConfirmModal(
+                "Hapus Testimoni Klien?",
+                `Testimoni dari "${item.name}" akan dihapus dari slider "Our Client Happy" di halaman publik.`,
+                () => {
+                    testimonialsList = testimonialsList.filter(t => String(t.id) !== String(id));
+                    persistTestimonials();
+                    renderAdminTestimonialsGrid();
+                    renderOverviewStats();
+                    showToast("Testimoni Dihapus", `Ulasan dari "${item.name}" telah dihapus.`);
+                }
+            );
+        }
+
+        // ---------------------------------------------------------
         // 6. KONTEN, ARTIKEL & VIDEO BTS MANAGER
         // ---------------------------------------------------------
         function setAdminContentFilter(type) {
@@ -4706,6 +5453,7 @@
                     }
                     try {
                         localStorage.setItem(STORAGE_KEYS.PORTFOLIO, JSON.stringify(portfolioItems));
+                syncPublicLocalCache();
                     } catch (e) {}
                 }
 
@@ -4740,6 +5488,7 @@
                         publicSettings: publicSettingsPayload,
                         portfolioItems: portfolioItems,
                         contentPosts: contentPosts,
+                        testimonials: testimonialsList,
                         categories: portfolioCategories,
                         categoryIcons: categoryIcons
                     })
@@ -4761,24 +5510,35 @@
                         });
                         try {
                             localStorage.setItem(STORAGE_KEYS.PORTFOLIO, JSON.stringify(portfolioItems));
+                syncPublicLocalCache();
                         } catch (e) {}
                     }
                     if (Array.isArray(result.contentPosts) && result.contentPosts.length > 0) {
                         contentPosts = result.contentPosts;
                         try {
                             localStorage.setItem(STORAGE_KEYS.CONTENT_POSTS, JSON.stringify(contentPosts));
+                syncPublicLocalCache();
                         } catch (e) {}
                     }
+                    if (Array.isArray(result.testimonials) && result.testimonials.length > 0) {
+                        testimonialsList = result.testimonials.map(normalizeTestimonialRecord);
+                        try {
+                            localStorage.setItem(STORAGE_KEYS.TESTIMONIALS, JSON.stringify(testimonialsList));
+                        } catch (e) {}
+                    }
+                    syncPublicLocalCache();
                     if (result.profilePhoto) {
                         siteContent.profilePhoto = result.profilePhoto;
                         try {
                             localStorage.setItem(STORAGE_KEYS.CONTENT, JSON.stringify(siteContent));
+                syncPublicLocalCache();
                         } catch (e) {}
                     }
                     if (result.customLogo) {
                         adminSettings.customLogo = result.customLogo;
                         try {
                             localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(adminSettings));
+                syncPublicLocalCache();
                         } catch (e) {}
                     }
 
@@ -4827,6 +5587,7 @@
                         };
                         try {
                             localStorage.setItem(STORAGE_KEYS.CONTENT, JSON.stringify(siteContent));
+                syncPublicLocalCache();
                         } catch (e) {}
                     }
 
@@ -4841,6 +5602,7 @@
                         };
                         try {
                             localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(adminSettings));
+                syncPublicLocalCache();
                         } catch (e) {}
                     }
 
@@ -4857,6 +5619,7 @@
                         });
                         try {
                             localStorage.setItem(STORAGE_KEYS.PORTFOLIO, JSON.stringify(portfolioItems));
+                syncPublicLocalCache();
                         } catch (e) {}
                     }
 
@@ -4864,8 +5627,17 @@
                         contentPosts = data.contentPosts;
                         try {
                             localStorage.setItem(STORAGE_KEYS.CONTENT_POSTS, JSON.stringify(contentPosts));
+                syncPublicLocalCache();
                         } catch (e) {}
                     }
+
+                    if (Array.isArray(data.testimonials) && data.testimonials.length > 0) {
+                        testimonialsList = data.testimonials.map(normalizeTestimonialRecord);
+                        try {
+                            localStorage.setItem(STORAGE_KEYS.TESTIMONIALS, JSON.stringify(testimonialsList));
+                        } catch (e) {}
+                    }
+                    syncPublicLocalCache();
 
                     if (Array.isArray(data.categories) && data.categories.length > 0) {
                         portfolioCategories = data.categories;
@@ -4900,6 +5672,7 @@
                 siteContent,
                 portfolioItems,
                 contentPosts,
+                testimonials: testimonialsList,
                 categories: portfolioCategories,
                 categoryIcons,
                 settings: safeSettings
@@ -4927,6 +5700,7 @@
                     if (parsed.siteContent) siteContent = { ...DEFAULT_SITE_CONTENT, ...parsed.siteContent };
                     if (Array.isArray(parsed.portfolioItems)) portfolioItems = parsed.portfolioItems;
                     if (Array.isArray(parsed.contentPosts)) contentPosts = parsed.contentPosts;
+                    if (Array.isArray(parsed.testimonials)) testimonialsList = parsed.testimonials.map(normalizeTestimonialRecord);
                     if (Array.isArray(parsed.categories) && parsed.categories.length > 0) portfolioCategories = parsed.categories;
                     if (parsed.categoryIcons) categoryIcons = { ...DEFAULT_CATEGORY_ICONS, ...parsed.categoryIcons };
                     if (parsed.settings) {
@@ -4937,6 +5711,7 @@
                     persistSiteContent();
                     persistPortfolioItems();
                     persistContentPosts();
+                    persistTestimonials();
                     persistCategories();
                     persistAdminSettings();
                     renderAll();
@@ -4959,6 +5734,8 @@
                     siteContent = { ...DEFAULT_SITE_CONTENT, services: JSON.parse(JSON.stringify(DEFAULT_SERVICES)) };
                     portfolioItems = [...DEFAULT_PORTFOLIO_ITEMS];
                     contentPosts = [...DEFAULT_CONTENT_POSTS];
+                    testimonialsList = [...DEFAULT_TESTIMONIALS];
+                    syncPublicLocalCache();
                     adminSettings = { ...DEFAULT_SETTINGS };
                     portfolioCategories = [...DEFAULT_CATEGORIES];
                     categoryIcons = { ...DEFAULT_CATEGORY_ICONS };
@@ -5028,6 +5805,25 @@
             currentPreviewFilter = 'All';
             renderCategoryUI();
             renderPreviewGallery();
+
+            // Testimonials Preview
+            const prevTestiBadge = document.getElementById('previewTestimonialsCountBadge');
+            if (prevTestiBadge) prevTestiBadge.textContent = `${testimonialsList.length} Testimoni Aktif`;
+            const prevTestiGrid = document.getElementById('previewTestimonialsGrid');
+            if (prevTestiGrid) {
+                prevTestiGrid.innerHTML = testimonialsList.slice(0, 3).map(t => `
+                    <div class="rounded-2xl bg-rcSurface border border-white/10 p-4 flex flex-col justify-between gap-3">
+                        <div class="space-y-2">
+                            <div class="text-rcOrange text-xs">★★★★★</div>
+                            <p class="text-xs text-zinc-300 font-sans line-clamp-3">"${escapeHtml(t.quote)}"</p>
+                        </div>
+                        <div class="pt-2 border-t border-white/10">
+                            <div class="text-xs font-bold text-white truncate">${escapeHtml(t.name)}</div>
+                            <div class="text-[10px] text-rcOrangeLight truncate">${escapeHtml(t.session)}</div>
+                        </div>
+                    </div>
+                `).join('');
+            }
 
             // Content Posts
             document.getElementById('previewContentCountBadge').textContent = `${contentPosts.length} Konten Aktif`;
@@ -5142,10 +5938,16 @@
         // ---------------------------------------------------------
         window.onload = function() {
             loadStateFromStorage();
+            syncPublicLocalCache();
             checkLockState();
             startAutoLockWatcher();
             renderAll();
             pullFromCloud();
+
+            ['testimonialNameInput', 'testimonialLocationInput', 'testimonialQuoteInput'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.addEventListener('input', updateTestimonialLivePreview);
+            });
         };
     </script>
 </body>
