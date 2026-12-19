@@ -804,7 +804,7 @@
     <!-- =========================================================
          8. FOOTER & FLOATING WHATSAPP BUTTON
     ========================================================== -->
-    <footer class="border-t border-rcBorder bg-rcSurface/60 py-10">
+    <footer class="border-t border-rcBorder bg-rcSurface/60 pt-10 pb-24 sm:pb-24">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 reveal-on-scroll">
             <div class="flex items-center gap-3">
                 <div class="bg-rcCard border border-rcOrange/35 px-3 py-1.5 rounded-xl flex items-center justify-center">
@@ -1713,8 +1713,14 @@
             document.getElementById('lightboxCategory').textContent = item.category || 'Portofolio';
             document.getElementById('lightboxTitle').textContent = item.title || '';
             document.getElementById('lightboxLocation').textContent = item.location || 'Jakarta Timur';
-            document.getElementById('lightboxExif').textContent = item.exif || item.date || 'Rohman Capture • 2026';
+            document.getElementById('lightboxExif').textContent = formatDisplayDate(item.exif || item.date || 'Rohman Capture • 2026');
             document.getElementById('lightboxStory').textContent = item.story || item.description || 'Dokumentasi sesi foto oleh Rohman Capture.';
+
+            trackPublicEvent('click_portfolio', {
+                itemId: String(item.id || item.title || ''),
+                title: item.title || 'Portofolio',
+                category: item.category || 'Portofolio'
+            });
 
             updateLightboxSlideView();
             const modal = document.getElementById('portfolioLightboxModal');
@@ -2030,7 +2036,7 @@
                         </div>
 
                         <div class="px-6 py-4 border-t border-rcBorder flex items-center justify-between text-xs font-soft">
-                            <span class="text-zinc-500">${escapeHtml(post.date || '2026')}</span>
+                            <span class="text-zinc-500">${escapeHtml(formatDisplayDate(post.date || '2026'))}</span>
                             <span class="text-rcOrange font-bold inline-flex items-center gap-1.5 group-hover:translate-x-1 transition-transform">
                                 <span>${isVideo ? 'Tonton & Baca' : 'Baca Selengkapnya'}</span>
                                 <i class="fa-solid fa-arrow-right text-[11px]"></i>
@@ -2064,10 +2070,16 @@
 
             document.getElementById('readerTypeBadge').textContent = post.type || 'Artikel';
             document.getElementById('readerTopicBadge').textContent = post.topic || 'Tips & Edukasi';
-            document.getElementById('readerDateText').textContent = post.date || '2026';
+            document.getElementById('readerDateText').textContent = formatDisplayDate(post.date || '2026');
             document.getElementById('readerMetaBadgeText').textContent = post.metaBadge || '';
             document.getElementById('readerTitleText').textContent = post.title || '';
             document.getElementById('readerBodyText').textContent = post.body || post.summary || '';
+
+            trackPublicEvent('click_content', {
+                itemId: String(post.id || post.title || ''),
+                title: post.title || 'Konten',
+                category: post.type || 'Artikel'
+            });
 
             const mediaContainer = document.getElementById('readerMediaContainer');
             if (mediaContainer) {
@@ -2148,6 +2160,10 @@
             if (catatan) {
                 message += `\n\n• *Catatan:* ${catatan}`;
             }
+
+            trackPublicEvent('submit_booking', {
+                category: kategori
+            });
 
             const waDigits = normalizeWaNumber(activePublicSettings.whatsappNumber || '089640047789');
             const waUrl = `https://wa.me/${waDigits}?text=${encodeURIComponent(message)}`;
@@ -2376,6 +2392,124 @@
             }
         }
 
+        const ID_MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+
+        function formatDisplayDate(rawVal, fallback = '2026') {
+            if (rawVal === null || rawVal === undefined || rawVal === '') return fallback;
+            const str = String(rawVal).trim();
+            if (!str) return fallback;
+            if (/^[A-Za-z]{3}\s+[A-Za-z]{3}\s+\d{1,2}\s+\d{4}\s+\d{2}:\d{2}:\d{2}/.test(str) || /^\d{4}-\d{2}-\d{2}(?:T.*)?$/.test(str)) {
+                const d = new Date(str);
+                if (!isNaN(d.getTime())) {
+                    return `${d.getDate()} ${ID_MONTHS_SHORT[d.getMonth()]} ${d.getFullYear()}`;
+                }
+            }
+            return str;
+        }
+
+        function detectTrafficSource() {
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const utm = String(params.get('utm_source') || params.get('src') || '').trim().toLowerCase();
+                if (utm) return utm;
+            } catch (e) {}
+
+            try {
+                const ref = String(document.referrer || '').toLowerCase();
+                if (!ref) return 'Direct';
+                if (ref.includes('instagram.com') || ref.includes('l.instagram.com')) return 'Instagram';
+                if (ref.includes('google.')) return 'Google';
+                if (ref.includes('wa.me') || ref.includes('whatsapp.com')) return 'WhatsApp';
+                if (ref.includes('tiktok.com')) return 'TikTok';
+                if (ref.includes('facebook.com') || ref.includes('fb.com') || ref.includes('m.facebook.com')) return 'Facebook';
+                if (ref.includes('youtube.com') || ref.includes('youtu.be')) return 'YouTube';
+                if (ref.includes(window.location.hostname.toLowerCase())) return 'Direct';
+                return 'Lainnya';
+            } catch (e) {
+                return 'Direct';
+            }
+        }
+
+        function getTodayLocalDateKey() {
+            const now = new Date();
+            const y = now.getFullYear();
+            const m = String(now.getMonth() + 1).padStart(2, '0');
+            const d = String(now.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        function trackPublicEvent(eventType, extra = {}) {
+            try {
+                const params = new URLSearchParams(window.location.search);
+                if (params.get('notrack') === '1') return;
+            } catch (e) {}
+
+            const apiUrl = getEffectiveCloudApiUrl();
+            if (!apiUrl || !apiUrl.startsWith('https://script.google.com/')) return;
+
+            const payload = JSON.stringify({
+                action: 'trackEvent',
+                eventType: eventType,
+                device: window.innerWidth < 768 ? 'mobile' : 'desktop',
+                ...extra
+            });
+
+            try {
+                if (navigator.sendBeacon) {
+                    const blob = new Blob([payload], { type: 'text/plain;charset=utf-8' });
+                    if (navigator.sendBeacon(apiUrl, blob)) return;
+                }
+            } catch (e) {}
+
+            try {
+                fetch(apiUrl, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    keepalive: true,
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: payload
+                }).catch(() => {});
+            } catch (e) {}
+        }
+
+        function bindAnalyticsTracking() {
+            const todayKey = getTodayLocalDateKey();
+            const VISIT_STORAGE_KEY = 'rc_analytics_last_visit_v1';
+            let isUnique = true;
+            try {
+                const lastVisit = localStorage.getItem(VISIT_STORAGE_KEY);
+                if (lastVisit === todayKey) {
+                    isUnique = false;
+                } else {
+                    localStorage.setItem(VISIT_STORAGE_KEY, todayKey);
+                }
+            } catch (e) {}
+
+            // Delay ringan agar tidak mengganggu render awal halaman
+            setTimeout(() => {
+                trackPublicEvent('page_view', {
+                    isUnique: isUnique,
+                    source: detectTrafficSource()
+                });
+            }, 600);
+
+            ['floatingWaButton', 'readerWaDirectLink'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el && !el.dataset.rcTrackBound) {
+                    el.dataset.rcTrackBound = '1';
+                    el.addEventListener('click', () => trackPublicEvent('click_wa'));
+                }
+            });
+
+            ['heroIgLink', 'contactIgLink'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el && !el.dataset.rcTrackBound) {
+                    el.dataset.rcTrackBound = '1';
+                    el.addEventListener('click', () => trackPublicEvent('click_ig'));
+                }
+            });
+        }
+
         function initPublicSite() {
             initScrollRevealObserver();
             loadLocalAndCachedState();
@@ -2383,6 +2517,7 @@
             rerenderPublicSections();
             bindLightboxInteractions();
             bindTestimonialSwipe();
+            bindAnalyticsTracking();
             syncFromCloud();
 
             window.addEventListener('resize', function() {
