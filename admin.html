@@ -17,6 +17,9 @@
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
+    <!-- Chart.js CDN untuk Diagram Analitik -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -555,6 +558,18 @@
                             <i class="fa-solid fa-chart-pie w-4 text-center text-rcOrange"></i>
                             <span>Ringkasan</span>
                         </button>
+
+                        <button
+                            onclick="switchSection('statistik')"
+                            data-nav="statistik"
+                            class="sidebar-item w-full flex items-center justify-between px-4 py-2.5 rounded-full text-sm font-semibold text-zinc-300 hover:bg-rcCard hover:text-white cursor-pointer"
+                        >
+                            <span class="flex items-center gap-3.5">
+                                <i class="fa-solid fa-chart-line w-4 text-center text-rcOrange"></i>
+                                <span>Statistik</span>
+                            </span>
+                            <span id="sidebarStatsTodayBadge" title="Kunjungan hari ini" class="px-2 py-0.5 rounded-full bg-rcOrange/15 text-rcOrangeLight text-[11px] font-bold">0</span>
+                        </button>
                     </div>
 
                     <!-- Grup 2: Konten & Etalase -->
@@ -841,6 +856,287 @@
                                 <div id="statBookingStatusText" class="text-sm sm:text-base font-bold text-white leading-snug line-clamp-2">Open Booking 2026/2027</div>
                                 <p class="text-xs text-zinc-400 mt-1 font-sans truncate">Tampil di banner web publik</p>
                             </div>
+                        </div>
+                    </div>
+
+                    <!-- QUICK ANALYTICS CHART DIRECTLY UNDER RINGKASAN -->
+                    <div class="bg-rcSurface border border-rcBorder rounded-3xl p-6 sm:p-7 space-y-5">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div class="space-y-1">
+                                <div class="inline-flex items-center gap-2 text-[11px] font-soft font-bold uppercase tracking-wider text-rcOrangeLight">
+                                    <i class="fa-solid fa-chart-line"></i>
+                                    <span>Diagram Kunjungan & Klik (7 Hari Terakhir)</span>
+                                </div>
+                                <h3 class="text-lg sm:text-xl font-bold text-white">Performa Trafik Website</h3>
+                                <p id="overviewAnalyticsSubtitle" class="text-xs text-rcMuted font-sans">
+                                    Pantau kunjungan harian, pengunjung unik, serta klik tombol WhatsApp & Booking.
+                                </p>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2 shrink-0">
+                                <button
+                                    type="button"
+                                    onclick="fetchAnalyticsData(true)"
+                                    class="pill-btn px-3.5 py-2 rounded-full bg-rcCard hover:bg-[#191919] text-zinc-300 hover:text-white border border-rcBorderHover text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                                >
+                                    <i class="fa-solid fa-rotate text-rcOrange"></i>
+                                    <span>Refresh</span>
+                                </button>
+                                <button
+                                    type="button"
+                                    onclick="switchSection('statistik')"
+                                    style="background-color: var(--accent, #F38B1C); color: #010101;"
+                                    class="btn-orange-solid pill-btn px-4 py-2 rounded-full bg-rcOrange hover:bg-rcOrangeHover text-rcBlack font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer"
+                                >
+                                    <span>Statistik Lengkap</span>
+                                    <i class="fa-solid fa-arrow-right text-[11px]"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                            <div class="p-3.5 rounded-2xl bg-rcCard/80 border border-rcBorder">
+                                <div class="text-[11px] text-rcMuted font-soft font-bold">Total Kunjungan</div>
+                                <div id="ovStatViews7d" class="text-xl sm:text-2xl font-bold text-white mt-0.5">0</div>
+                                <div id="ovStatTodayViews" class="text-[11px] text-rcOrangeLight font-sans mt-0.5">Hari ini: 0</div>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-rcCard/80 border border-rcBorder">
+                                <div class="text-[11px] text-rcMuted font-soft font-bold">Pengunjung Unik</div>
+                                <div id="ovStatUnique7d" class="text-xl sm:text-2xl font-bold text-sky-400 mt-0.5">0</div>
+                                <div class="text-[11px] text-zinc-400 font-sans mt-0.5">7 hari terakhir</div>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-rcCard/80 border border-rcBorder">
+                                <div class="text-[11px] text-rcMuted font-soft font-bold">Klik WA & Booking</div>
+                                <div id="ovStatWaBooking7d" class="text-xl sm:text-2xl font-bold text-emerald-400 mt-0.5">0</div>
+                                <div id="ovStatConv7d" class="text-[11px] text-emerald-400/80 font-sans mt-0.5">Konversi: 0%</div>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-rcCard/80 border border-rcBorder">
+                                <div class="text-[11px] text-rcMuted font-soft font-bold">Klik Portofolio</div>
+                                <div id="ovStatPortClicks7d" class="text-xl sm:text-2xl font-bold text-rcOrange mt-0.5">0</div>
+                                <div id="ovStatIgClicks7d" class="text-[11px] text-zinc-400 font-sans mt-0.5">Klik IG: 0</div>
+                            </div>
+                        </div>
+
+                        <div class="relative h-64 sm:h-72 w-full rounded-2xl bg-rcCard/40 border border-rcBorder p-3 sm:p-4">
+                            <canvas id="overviewAnalyticsChart"></canvas>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =====================================================
+                     SECTION 1B: STATISTIK & ANALITIK WEBSITE (DEDICATED)
+                ====================================================== -->
+                <section id="section-statistik" class="hidden section-animate space-y-7">
+                    <!-- Header + Period Filters -->
+                    <div class="bg-rcSurface border border-rcBorder rounded-3xl p-6 sm:p-7 space-y-5">
+                        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                            <div class="space-y-1">
+                                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rcOrange/15 text-rcOrangeLight text-xs font-bold">
+                                    <i class="fa-solid fa-chart-column"></i> Analitik Real-Time • Google Sheets
+                                </div>
+                                <h2 class="text-2xl sm:text-3xl font-bold text-white">Statistik Pengunjung & Klik</h2>
+                                <p id="statsLastUpdatedText" class="text-xs sm:text-sm text-rcMuted font-sans">
+                                    Data kunjungan web publik, klik tombol WhatsApp, submit booking, Instagram, dan karya terpopuler.
+                                </p>
+                            </div>
+
+                            <div class="flex flex-wrap items-center gap-2">
+                                <div class="inline-flex items-center gap-1 p-1 rounded-full bg-rcCard border border-rcBorder">
+                                    <button type="button" onclick="setAnalyticsPeriod(7)" data-period="7" class="stats-period-pill active px-3.5 py-1.5 rounded-full text-xs font-bold bg-rcOrange text-rcBlack cursor-pointer transition">7 Hari</button>
+                                    <button type="button" onclick="setAnalyticsPeriod(30)" data-period="30" class="stats-period-pill px-3.5 py-1.5 rounded-full text-xs font-semibold text-zinc-300 hover:text-white cursor-pointer transition">30 Hari</button>
+                                    <button type="button" onclick="setAnalyticsPeriod('all')" data-period="all" class="stats-period-pill px-3.5 py-1.5 rounded-full text-xs font-semibold text-zinc-300 hover:text-white cursor-pointer transition">Semua</button>
+                                </div>
+
+                                <button
+                                    type="button"
+                                    onclick="fetchAnalyticsData(true)"
+                                    class="pill-btn px-4 py-2 rounded-full bg-rcCard hover:bg-[#191919] text-rcOrangeLight border border-rcOrange/45 hover:border-rcOrange font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer"
+                                >
+                                    <i id="statsRefreshIcon" class="fa-solid fa-rotate text-rcOrange"></i>
+                                    <span>Refresh</span>
+                                </button>
+
+                                <button
+                                    type="button"
+                                    onclick="confirmResetAnalytics()"
+                                    class="pill-btn px-4 py-2 rounded-full bg-rcCard hover:bg-red-500/15 text-zinc-300 hover:text-red-400 border border-rcBorderHover hover:border-red-500/40 font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer"
+                                >
+                                    <i class="fa-solid fa-trash-can"></i>
+                                    <span>Reset</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Connection / Status Notice Box -->
+                        <div id="statsConnectionNotice" class="hidden p-4 rounded-2xl bg-rcOrange/10 border border-rcOrange/30 text-xs text-zinc-200 font-sans leading-relaxed"></div>
+                    </div>
+
+                    <!-- 4 ANALYTICS KPI CARDS -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="bg-rcSurface border border-rcBorder hover:border-rcOrange/50 rounded-2xl p-5 flex flex-col justify-between transition">
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="text-xs font-bold text-rcMuted">Total Kunjungan (Views)</span>
+                                <span class="w-9 h-9 rounded-xl bg-rcOrange/15 text-rcOrange flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-eye"></i>
+                                </span>
+                            </div>
+                            <div>
+                                <div id="statsTotalViews" class="text-3xl font-bold text-white">0</div>
+                                <p id="statsTodayViewsBadge" class="text-xs text-rcOrangeLight mt-1 font-sans">Hari ini: 0 kunjungan</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-rcSurface border border-rcBorder hover:border-sky-400/50 rounded-2xl p-5 flex flex-col justify-between transition">
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="text-xs font-bold text-rcMuted">Pengunjung Unik</span>
+                                <span class="w-9 h-9 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-users"></i>
+                                </span>
+                            </div>
+                            <div>
+                                <div id="statsTotalUnique" class="text-3xl font-bold text-white">0</div>
+                                <p id="statsDeviceSplitText" class="text-xs text-zinc-400 mt-1 font-sans">HP 0% • Desktop 0%</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-rcSurface border border-rcBorder hover:border-emerald-400/50 rounded-2xl p-5 flex flex-col justify-between transition">
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="text-xs font-bold text-rcMuted">Klik WA & Form Booking</span>
+                                <span class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">
+                                    <i class="fa-brands fa-whatsapp text-base"></i>
+                                </span>
+                            </div>
+                            <div>
+                                <div id="statsTotalWaBooking" class="text-3xl font-bold text-white">0</div>
+                                <p id="statsConversionRateText" class="text-xs text-emerald-400 mt-1 font-sans">Konversi 0% • WA: 0 • Form: 0</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-rcSurface border border-rcBorder hover:border-purple-400/50 rounded-2xl p-5 flex flex-col justify-between transition">
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="text-xs font-bold text-rcMuted">Total Interaksi Klik</span>
+                                <span class="w-9 h-9 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-arrow-pointer"></i>
+                                </span>
+                            </div>
+                            <div>
+                                <div id="statsTotalInteractions" class="text-3xl font-bold text-white">0</div>
+                                <p id="statsInteractionsDetailText" class="text-xs text-zinc-400 mt-1 font-sans">Portofolio: 0 • Jurnal: 0 • IG: 0</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- MAIN DAILY TREND CHART -->
+                    <div class="bg-rcSurface border border-rcBorder rounded-3xl p-6 sm:p-7 space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <h3 class="text-lg font-bold text-white">Grafik Tren Harian</h3>
+                                <p class="text-xs text-rcMuted font-sans">Perbandingan jumlah kunjungan (Page Views), pengunjung unik, dan klik WA/Booking per tanggal.</p>
+                            </div>
+                            <span id="statsTrendRangeLabel" class="px-3 py-1 rounded-full bg-rcCard border border-rcBorder text-[11px] font-soft font-bold text-zinc-300 self-start sm:self-auto">7 Hari Terakhir</span>
+                        </div>
+                        <div class="relative h-72 sm:h-80 w-full rounded-2xl bg-rcCard/40 border border-rcBorder p-3 sm:p-4">
+                            <canvas id="statsTrendChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- BREAKDOWN CHARTS (2 COLUMNS) -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <!-- Left: Clicks Breakdown Bar Chart -->
+                        <div class="lg:col-span-7 bg-rcSurface border border-rcBorder rounded-3xl p-6 sm:p-7 space-y-4">
+                            <div>
+                                <h3 class="text-lg font-bold text-white">Distribusi Jenis Klik</h3>
+                                <p class="text-xs text-rcMuted font-sans">Perbandingan tombol & elemen yang paling sering diklik pengunjung.</p>
+                            </div>
+                            <div class="relative h-64 w-full rounded-2xl bg-rcCard/40 border border-rcBorder p-3 sm:p-4">
+                                <canvas id="statsClicksBarChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Right: Traffic Sources & Device Split -->
+                        <div class="lg:col-span-5 bg-rcSurface border border-rcBorder rounded-3xl p-6 sm:p-7 space-y-5 flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-lg font-bold text-white">Sumber Trafik & Perangkat</h3>
+                                <p class="text-xs text-rcMuted font-sans">Dari mana pengunjung datang membuka website.</p>
+                            </div>
+
+                            <div class="relative h-48 w-full flex items-center justify-center">
+                                <canvas id="statsSourcesDoughnutChart"></canvas>
+                            </div>
+
+                            <div class="space-y-2 pt-3 border-t border-rcBorder">
+                                <div class="flex items-center justify-between text-xs font-soft">
+                                    <span class="text-zinc-300 flex items-center gap-1.5"><i class="fa-solid fa-mobile-screen text-rcOrange"></i> HP / Mobile (<span id="statsMobilePct">0%</span>)</span>
+                                    <span class="text-zinc-300 flex items-center gap-1.5"><i class="fa-solid fa-desktop text-sky-400"></i> Desktop (<span id="statsDesktopPct">0%</span>)</span>
+                                </div>
+                                <div class="w-full h-2.5 rounded-full bg-rcCard overflow-hidden flex border border-rcBorder">
+                                    <div id="statsMobileBar" style="width: 50%;" class="bg-rcOrange transition-all duration-500"></div>
+                                    <div id="statsDesktopBar" style="width: 50%;" class="bg-sky-400 transition-all duration-500"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TOP CLICKED PORTFOLIO & CONTENT (2 COLUMNS) -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div class="bg-rcSurface border border-rcBorder rounded-3xl p-6 sm:p-7 space-y-4">
+                            <div class="flex items-center justify-between gap-2">
+                                <div>
+                                    <h3 class="text-lg font-bold text-white">Top Portofolio Terpopuler</h3>
+                                    <p class="text-xs text-rcMuted font-sans">Album karya yang paling sering dibuka pengunjung.</p>
+                                </div>
+                                <span class="w-9 h-9 rounded-xl bg-rcOrange/15 text-rcOrange flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-trophy"></i>
+                                </span>
+                            </div>
+                            <div id="statsTopPortfolioList" class="space-y-3">
+                                <div class="p-4 rounded-2xl bg-rcCard border border-rcBorder text-xs text-rcMuted text-center">Belum ada data klik portofolio.</div>
+                            </div>
+                        </div>
+
+                        <div class="bg-rcSurface border border-rcBorder rounded-3xl p-6 sm:p-7 space-y-4">
+                            <div class="flex items-center justify-between gap-2">
+                                <div>
+                                    <h3 class="text-lg font-bold text-white">Top Jurnal & Video BTS</h3>
+                                    <p class="text-xs text-rcMuted font-sans">Artikel dan video yang paling banyak diklik pembaca.</p>
+                                </div>
+                                <span class="w-9 h-9 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-fire"></i>
+                                </span>
+                            </div>
+                            <div id="statsTopContentList" class="space-y-3">
+                                <div class="p-4 rounded-2xl bg-rcCard border border-rcBorder text-xs text-rcMuted text-center">Belum ada data klik artikel/video.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- DAILY RECAP TABLE -->
+                    <div class="bg-rcSurface border border-rcBorder rounded-3xl p-6 sm:p-7 space-y-4">
+                        <div class="flex items-center justify-between gap-2">
+                            <div>
+                                <h3 class="text-lg font-bold text-white">Rekap Data Harian</h3>
+                                <p class="text-xs text-rcMuted font-sans">Rincian angka per tanggal (tersimpan otomatis di tab <code class="text-zinc-300">AnalyticsDaily</code> Spreadsheet).</p>
+                            </div>
+                        </div>
+                        <div class="overflow-x-auto rounded-2xl border border-rcBorder">
+                            <table class="w-full text-left text-xs font-sans">
+                                <thead class="bg-rcCard text-rcMuted font-soft uppercase text-[11px] border-b border-rcBorder">
+                                    <tr>
+                                        <th class="px-4 py-3">Tanggal</th>
+                                        <th class="px-3 py-3 text-right">Views</th>
+                                        <th class="px-3 py-3 text-right">Unik</th>
+                                        <th class="px-3 py-3 text-right">Klik WA</th>
+                                        <th class="px-3 py-3 text-right">Booking</th>
+                                        <th class="px-3 py-3 text-right">IG</th>
+                                        <th class="px-3 py-3 text-right">Portofolio</th>
+                                        <th class="px-3 py-3 text-right">Jurnal</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="statsDailyTableBody" class="divide-y divide-rcBorder text-zinc-200">
+                                    <tr>
+                                        <td colspan="8" class="px-4 py-6 text-center text-rcMuted">Belum ada data rekap harian.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
                         </div>
                     </div>
                 </section>
@@ -3235,6 +3531,8 @@
 
                 resetInactivityTimer();
                 renderAll();
+                requestAnimationFrame(() => renderAnalyticsUI());
+                fetchAnalyticsData(false);
                 showToast(`Selamat Datang, ${adminSettings.ownerName || 'Rohman'}!`, "Portal Admin Rohman Capture berhasil dibuka.");
             } else {
                 let attempts = 0;
@@ -3450,7 +3748,11 @@
         const SECTION_META = {
             'ringkasan': {
                 title: 'Ringkasan Dashboard',
-                subtitle: 'Statistik konten, ringkasan portofolio, dan pintasan cepat Rohman Capture'
+                subtitle: 'Statistik konten, grafik kunjungan singkat, dan pintasan cepat Rohman Capture'
+            },
+            'statistik': {
+                title: 'Statistik & Analitik Website',
+                subtitle: 'Diagram kunjungan harian, klik WhatsApp, booking, sumber trafik, dan karya terpopuler'
             },
             'teks-profil': {
                 title: 'Teks & Profil Web',
@@ -3475,7 +3777,7 @@
         };
 
         function switchSection(sectionKey) {
-            ['ringkasan', 'teks-profil', 'portofolio', 'testimoni', 'konten', 'setting'].forEach(key => {
+            ['ringkasan', 'statistik', 'teks-profil', 'portofolio', 'testimoni', 'konten', 'setting'].forEach(key => {
                 const sec = document.getElementById(`section-${key}`);
                 if (sec) {
                     if (key === sectionKey) {
@@ -3506,6 +3808,13 @@
             }
 
             window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if (sectionKey === 'statistik' || sectionKey === 'ringkasan') {
+                requestAnimationFrame(() => renderAnalyticsUI());
+                if (!analyticsHasFetched && !isFetchingAnalytics) {
+                    fetchAnalyticsData(false);
+                }
+            }
         }
 
         function toggleMobileSidebar() {
@@ -4834,7 +5143,7 @@
                         </div>
 
                         <div class="px-5 py-3.5 border-t border-rcBorder bg-rcCard/40 flex items-center justify-between gap-2">
-                            <span class="text-[11px] text-zinc-500 font-soft">${escapeHtml(post.date || '2026')}</span>
+                            <span class="text-[11px] text-zinc-500 font-soft">${escapeHtml(formatAdminDate(post.date || '2026'))}</span>
                             <div class="flex items-center gap-2">
                                 <button
                                     type="button"
@@ -5934,15 +6243,599 @@
         }
 
         // ---------------------------------------------------------
+        // 9B. ANALITIK PENGUNJUNG & KLIK (CHART.JS + APPS SCRIPT)
+        // ---------------------------------------------------------
+        const ANALYTICS_CACHE_KEY = 'rc_admin_analytics_cache_v1';
+        const ADMIN_MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+        let analyticsData = {
+            daily: [],
+            topPortfolio: [],
+            topContent: [],
+            sources: [],
+            todayKey: '',
+            generatedAt: ''
+        };
+        let analyticsPeriod = 7;
+        let isFetchingAnalytics = false;
+        let analyticsHasFetched = false;
+        let overviewAnalyticsChartInstance = null;
+        let statsTrendChartInstance = null;
+        let statsClicksBarChartInstance = null;
+        let statsSourcesDoughnutChartInstance = null;
+
+        function formatAdminDate(rawVal, fallback = '2026') {
+            if (rawVal === null || rawVal === undefined || rawVal === '') return fallback;
+            const str = String(rawVal).trim();
+            if (!str) return fallback;
+            if (/^[A-Za-z]{3}\s+[A-Za-z]{3}\s+\d{1,2}\s+\d{4}\s+\d{2}:\d{2}:\d{2}/.test(str) || /^\d{4}-\d{2}-\d{2}(?:T.*)?$/.test(str)) {
+                const d = new Date(str);
+                if (!isNaN(d.getTime())) {
+                    return `${d.getDate()} ${ADMIN_MONTHS_SHORT[d.getMonth()]} ${d.getFullYear()}`;
+                }
+            }
+            return str;
+        }
+
+        function formatShortDateLabel(dateKey) {
+            const match = String(dateKey || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+            if (!match) return String(dateKey || '');
+            const day = Number(match[3]);
+            const monthIdx = Number(match[2]) - 1;
+            return `${day} ${ADMIN_MONTHS_SHORT[monthIdx] || match[2]}`;
+        }
+
+        function getTodayLocalKeyAdmin() {
+            const now = new Date();
+            const y = now.getFullYear();
+            const m = String(now.getMonth() + 1).padStart(2, '0');
+            const d = String(now.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        function buildDateRangeSeries(dailyList, daysCount) {
+            const map = {};
+            (Array.isArray(dailyList) ? dailyList : []).forEach(row => {
+                if (row && row.date) map[String(row.date)] = row;
+            });
+
+            if (daysCount === 'all') {
+                const keys = Object.keys(map).sort();
+                if (keys.length === 0) {
+                    return buildDateRangeSeries([], 7);
+                }
+                return keys.map(k => ({
+                    date: k,
+                    pageViews: Number(map[k].pageViews) || 0,
+                    uniqueVisitors: Number(map[k].uniqueVisitors) || 0,
+                    clickWa: Number(map[k].clickWa) || 0,
+                    submitBooking: Number(map[k].submitBooking) || 0,
+                    clickIg: Number(map[k].clickIg) || 0,
+                    clickPortfolio: Number(map[k].clickPortfolio) || 0,
+                    clickContent: Number(map[k].clickContent) || 0,
+                    mobileViews: Number(map[k].mobileViews) || 0,
+                    desktopViews: Number(map[k].desktopViews) || 0
+                }));
+            }
+
+            const n = Number(daysCount) || 7;
+            const endKey = analyticsData.todayKey || getTodayLocalKeyAdmin();
+            const parts = endKey.split('-').map(Number);
+            const endDate = (parts.length === 3 && !parts.some(isNaN))
+                ? new Date(parts[0], parts[1] - 1, parts[2])
+                : new Date();
+
+            const out = [];
+            for (let i = n - 1; i >= 0; i--) {
+                const d = new Date(endDate.getFullYear(), endDate.getMonth(), endDate.getDate() - i);
+                const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+                const found = map[key] || {};
+                out.push({
+                    date: key,
+                    pageViews: Number(found.pageViews) || 0,
+                    uniqueVisitors: Number(found.uniqueVisitors) || 0,
+                    clickWa: Number(found.clickWa) || 0,
+                    submitBooking: Number(found.submitBooking) || 0,
+                    clickIg: Number(found.clickIg) || 0,
+                    clickPortfolio: Number(found.clickPortfolio) || 0,
+                    clickContent: Number(found.clickContent) || 0,
+                    mobileViews: Number(found.mobileViews) || 0,
+                    desktopViews: Number(found.desktopViews) || 0
+                });
+            }
+            return out;
+        }
+
+        function loadAnalyticsCache() {
+            try {
+                const raw = localStorage.getItem(ANALYTICS_CACHE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && typeof parsed === 'object') {
+                        analyticsData = {
+                            daily: Array.isArray(parsed.daily) ? parsed.daily : [],
+                            topPortfolio: Array.isArray(parsed.topPortfolio) ? parsed.topPortfolio : [],
+                            topContent: Array.isArray(parsed.topContent) ? parsed.topContent : [],
+                            sources: Array.isArray(parsed.sources) ? parsed.sources : [],
+                            todayKey: parsed.todayKey || getTodayLocalKeyAdmin(),
+                            generatedAt: parsed.generatedAt || ''
+                        };
+                    }
+                }
+            } catch (e) {}
+        }
+
+        function setStatsNotice(messageHtml) {
+            const box = document.getElementById('statsConnectionNotice');
+            if (!box) return;
+            if (!messageHtml) {
+                box.classList.add('hidden');
+                box.innerHTML = '';
+            } else {
+                box.innerHTML = messageHtml;
+                box.classList.remove('hidden');
+            }
+        }
+
+        function setAnalyticsPeriod(period) {
+            analyticsPeriod = period;
+            document.querySelectorAll('.stats-period-pill').forEach(btn => {
+                const isMatch = String(btn.getAttribute('data-period')) === String(period);
+                if (isMatch) {
+                    btn.classList.add('active', 'bg-rcOrange', 'text-rcBlack', 'font-bold');
+                    btn.classList.remove('text-zinc-300', 'font-semibold');
+                } else {
+                    btn.classList.remove('active', 'bg-rcOrange', 'text-rcBlack', 'font-bold');
+                    btn.classList.add('text-zinc-300', 'font-semibold');
+                }
+            });
+            renderAnalyticsUI();
+        }
+
+        async function fetchAnalyticsData(showFeedback = false) {
+            const apiUrl = (adminSettings.apiEndpoint || '').trim();
+            if (!apiUrl) {
+                setStatsNotice('<i class="fa-solid fa-circle-info text-rcOrange mr-1.5"></i>URL Endpoint Google Apps Script belum diisi. Atur terlebih dahulu di menu <strong>Setting → Database & API</strong>.');
+                renderAnalyticsUI();
+                return;
+            }
+            if (isFetchingAnalytics) return;
+
+            isFetchingAnalytics = true;
+            const refreshIcon = document.getElementById('statsRefreshIcon');
+            if (refreshIcon) refreshIcon.classList.add('fa-spin');
+
+            try {
+                const res = await fetch(apiUrl, {
+                    method: 'POST',
+                    redirect: 'follow',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({
+                        action: 'getAnalytics',
+                        pin: getEffectiveAdminPin()
+                    })
+                });
+                const json = await res.json();
+
+                if (json && json.status === 'ok' && json.analytics) {
+                    analyticsData = {
+                        daily: Array.isArray(json.analytics.daily) ? json.analytics.daily : [],
+                        topPortfolio: Array.isArray(json.analytics.topPortfolio) ? json.analytics.topPortfolio : [],
+                        topContent: Array.isArray(json.analytics.topContent) ? json.analytics.topContent : [],
+                        sources: Array.isArray(json.analytics.sources) ? json.analytics.sources : [],
+                        todayKey: json.analytics.todayKey || getTodayLocalKeyAdmin(),
+                        generatedAt: json.analytics.generatedAt || new Date().toISOString()
+                    };
+                    analyticsHasFetched = true;
+                    setStatsNotice('');
+                    try {
+                        localStorage.setItem(ANALYTICS_CACHE_KEY, JSON.stringify(analyticsData));
+                    } catch (e) {}
+                    renderAnalyticsUI();
+                    if (showFeedback) {
+                        showToast('Statistik Diperbarui!', 'Data kunjungan & klik terbaru berhasil dimuat dari Google Sheets.');
+                    }
+                } else if (json && json.status === 'ok' && !json.analytics) {
+                    setStatsNotice('<i class="fa-solid fa-triangle-exclamation text-rcOrange mr-1.5"></i>Backend Apps Script versi lama terdeteksi (belum ada handler <code>getAnalytics</code>). Salin kode <strong>code.gs.txt</strong> terbaru ke Google Apps Script lalu klik <strong>Deploy → Kelola deployment → Versi baru</strong>.');
+                    renderAnalyticsUI();
+                } else {
+                    throw new Error((json && json.message) || 'Gagal mengambil data analitik.');
+                }
+            } catch (err) {
+                setStatsNotice(`<i class="fa-solid fa-triangle-exclamation text-rcOrange mr-1.5"></i>Belum dapat memuat statistik cloud: ${escapeHtml(err.message)}. Pastikan <strong>code.gs.txt</strong> terbaru sudah di-deploy sebagai Web App.`);
+                renderAnalyticsUI();
+                if (showFeedback) {
+                    showToast('Gagal Muat Statistik', err.message);
+                }
+            } finally {
+                isFetchingAnalytics = false;
+                if (refreshIcon) refreshIcon.classList.remove('fa-spin');
+            }
+        }
+
+        function confirmResetAnalytics() {
+            openConfirmModal(
+                'Reset Seluruh Data Statistik?',
+                'Semua riwayat kunjungan harian, jumlah klik tombol, dan daftar karya terpopuler di Spreadsheet akan dikosongkan ke 0. Konten portofolio & testimoni tetap aman.',
+                async function() {
+                    const apiUrl = (adminSettings.apiEndpoint || '').trim();
+                    if (!apiUrl) {
+                        showToast('URL API Kosong', 'Isi URL Apps Script di menu Setting dulu.');
+                        return;
+                    }
+                    try {
+                        const res = await fetch(apiUrl, {
+                            method: 'POST',
+                            redirect: 'follow',
+                            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                            body: JSON.stringify({
+                                action: 'resetAnalytics',
+                                pin: getEffectiveAdminPin()
+                            })
+                        });
+                        const json = await res.json();
+                        if (json && json.status === 'ok') {
+                            analyticsData = {
+                                daily: [],
+                                topPortfolio: [],
+                                topContent: [],
+                                sources: [],
+                                todayKey: getTodayLocalKeyAdmin(),
+                                generatedAt: new Date().toISOString()
+                            };
+                            try { localStorage.removeItem(ANALYTICS_CACHE_KEY); } catch (e) {}
+                            renderAnalyticsUI();
+                            showToast('Statistik Direset', 'Semua counter kunjungan & klik kembali ke 0.');
+                        } else {
+                            throw new Error((json && json.message) || 'Gagal mereset statistik.');
+                        }
+                    } catch (err) {
+                        showToast('Gagal Reset Statistik', err.message);
+                    }
+                }
+            );
+        }
+
+        function renderRankedClickList(containerId, items, emptyText, accentClass) {
+            const el = document.getElementById(containerId);
+            if (!el) return;
+            const list = (Array.isArray(items) ? items : []).slice(0, 6);
+            if (list.length === 0) {
+                el.innerHTML = `<div class="p-4 rounded-2xl bg-rcCard border border-rcBorder text-xs text-rcMuted text-center">${escapeHtml(emptyText)}</div>`;
+                return;
+            }
+            const maxClicks = Math.max(...list.map(i => Number(i.clicks) || 0), 1);
+            el.innerHTML = list.map((item, idx) => {
+                const clicks = Number(item.clicks) || 0;
+                const pct = Math.max(8, Math.round((clicks / maxClicks) * 100));
+                return `
+                    <div class="p-3.5 rounded-2xl bg-rcCard/80 border border-rcBorder space-y-2">
+                        <div class="flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <span class="w-6 h-6 rounded-lg bg-white/5 border border-rcBorder text-[11px] font-bold text-rcOrangeLight flex items-center justify-center shrink-0">#${idx + 1}</span>
+                                <div class="min-w-0">
+                                    <div class="text-xs sm:text-sm font-bold text-white truncate">${escapeHtml(item.title || 'Tanpa Judul')}</div>
+                                    <div class="text-[11px] text-rcMuted truncate">${escapeHtml(item.category || '-')}</div>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full bg-rcSurface border border-rcBorder text-xs font-bold text-white shrink-0">${clicks.toLocaleString('id-ID')} klik</span>
+                        </div>
+                        <div class="w-full h-1.5 rounded-full bg-rcBlack overflow-hidden">
+                            <div style="width: ${pct}%;" class="h-full rounded-full ${accentClass}"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderAnalyticsUI() {
+            const todayKey = analyticsData.todayKey || getTodayLocalKeyAdmin();
+            const todayRow = (analyticsData.daily || []).find(r => String(r.date) === String(todayKey)) || {
+                pageViews: 0, uniqueVisitors: 0, clickWa: 0, submitBooking: 0
+            };
+
+            // Update sidebar badge (kunjungan hari ini)
+            const sideBadge = document.getElementById('sidebarStatsTodayBadge');
+            if (sideBadge) sideBadge.textContent = (Number(todayRow.pageViews) || 0).toLocaleString('id-ID');
+
+            // 1. OVERVIEW MINI ANALYTICS (selalu 7 hari terakhir)
+            const series7 = buildDateRangeSeries(analyticsData.daily, 7);
+            const sum7 = series7.reduce((acc, r) => {
+                acc.views += r.pageViews;
+                acc.unique += r.uniqueVisitors;
+                acc.waBooking += (r.clickWa + r.submitBooking);
+                acc.portfolio += r.clickPortfolio;
+                acc.ig += r.clickIg;
+                return acc;
+            }, { views: 0, unique: 0, waBooking: 0, portfolio: 0, ig: 0 });
+
+            const conv7 = sum7.views > 0 ? ((sum7.waBooking / sum7.views) * 100).toFixed(1) : '0';
+            const setElText = (id, text) => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = text;
+            };
+
+            setElText('ovStatViews7d', sum7.views.toLocaleString('id-ID'));
+            setElText('ovStatTodayViews', `Hari ini: ${(Number(todayRow.pageViews) || 0).toLocaleString('id-ID')}`);
+            setElText('ovStatUnique7d', sum7.unique.toLocaleString('id-ID'));
+            setElText('ovStatWaBooking7d', sum7.waBooking.toLocaleString('id-ID'));
+            setElText('ovStatConv7d', `Konversi: ${conv7}%`);
+            setElText('ovStatPortClicks7d', sum7.portfolio.toLocaleString('id-ID'));
+            setElText('ovStatIgClicks7d', `Klik IG: ${sum7.ig.toLocaleString('id-ID')}`);
+
+            // 2. DEDICATED STATISTIK SECTION (sesuai filter periode aktif)
+            const activeSeries = buildDateRangeSeries(analyticsData.daily, analyticsPeriod);
+            const totals = activeSeries.reduce((acc, r) => {
+                acc.views += r.pageViews;
+                acc.unique += r.uniqueVisitors;
+                acc.wa += r.clickWa;
+                acc.booking += r.submitBooking;
+                acc.ig += r.clickIg;
+                acc.portfolio += r.clickPortfolio;
+                acc.content += r.clickContent;
+                acc.mobile += r.mobileViews;
+                acc.desktop += r.desktopViews;
+                return acc;
+            }, { views: 0, unique: 0, wa: 0, booking: 0, ig: 0, portfolio: 0, content: 0, mobile: 0, desktop: 0 });
+
+            const totalWaBooking = totals.wa + totals.booking;
+            const totalInteractions = totalWaBooking + totals.ig + totals.portfolio + totals.content;
+            const convRate = totals.views > 0 ? ((totalWaBooking / totals.views) * 100).toFixed(1) : '0';
+            const deviceTotal = totals.mobile + totals.desktop;
+            const mobilePct = deviceTotal > 0 ? Math.round((totals.mobile / deviceTotal) * 100) : 0;
+            const desktopPct = deviceTotal > 0 ? (100 - mobilePct) : 0;
+
+            setElText('statsTotalViews', totals.views.toLocaleString('id-ID'));
+            setElText('statsTodayViewsBadge', `Hari ini: ${(Number(todayRow.pageViews) || 0).toLocaleString('id-ID')} kunjungan`);
+            setElText('statsTotalUnique', totals.unique.toLocaleString('id-ID'));
+            setElText('statsDeviceSplitText', `HP ${mobilePct}% • Desktop ${desktopPct}%`);
+            setElText('statsTotalWaBooking', totalWaBooking.toLocaleString('id-ID'));
+            setElText('statsConversionRateText', `Konversi ${convRate}% • WA: ${totals.wa} • Form: ${totals.booking}`);
+            setElText('statsTotalInteractions', totalInteractions.toLocaleString('id-ID'));
+            setElText('statsInteractionsDetailText', `Portofolio: ${totals.portfolio} • Jurnal: ${totals.content} • IG: ${totals.ig}`);
+            setElText('statsTrendRangeLabel', analyticsPeriod === 'all' ? 'Semua Waktu' : `${analyticsPeriod} Hari Terakhir`);
+            setElText('statsMobilePct', `${mobilePct}%`);
+            setElText('statsDesktopPct', `${desktopPct}%`);
+
+            const mobileBar = document.getElementById('statsMobileBar');
+            const desktopBar = document.getElementById('statsDesktopBar');
+            if (mobileBar && desktopBar) {
+                mobileBar.style.width = deviceTotal > 0 ? `${mobilePct}%` : '50%';
+                desktopBar.style.width = deviceTotal > 0 ? `${desktopPct}%` : '50%';
+            }
+
+            if (analyticsData.generatedAt) {
+                const updatedDate = new Date(analyticsData.generatedAt);
+                if (!isNaN(updatedDate.getTime())) {
+                    const timeStr = updatedDate.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+                    setElText('statsLastUpdatedText', `Terakhir sinkron dari Google Sheets pukul ${timeStr} WIB.`);
+                }
+            }
+
+            // Ranked Lists
+            renderRankedClickList('statsTopPortfolioList', analyticsData.topPortfolio, 'Belum ada data klik portofolio. Klik salah satu album di web utama untuk mulai mencatat.', 'bg-rcOrange');
+            renderRankedClickList('statsTopContentList', analyticsData.topContent, 'Belum ada data klik artikel atau video BTS.', 'bg-purple-400');
+
+            // Daily Table (terbaru di atas)
+            const tbody = document.getElementById('statsDailyTableBody');
+            if (tbody) {
+                const rowsDesc = [...activeSeries].reverse();
+                const hasAnyData = rowsDesc.some(r => r.pageViews > 0 || r.clickWa > 0 || r.submitBooking > 0 || r.clickPortfolio > 0 || r.clickIg > 0 || r.clickContent > 0);
+                if (!hasAnyData) {
+                    tbody.innerHTML = '<tr><td colspan="8" class="px-4 py-6 text-center text-rcMuted">Belum ada aktivitas kunjungan atau klik pada periode ini.</td></tr>';
+                } else {
+                    tbody.innerHTML = rowsDesc.map(r => `
+                        <tr class="hover:bg-white/[0.02] transition">
+                            <td class="px-4 py-3 font-soft font-bold text-white whitespace-nowrap">${escapeHtml(formatAdminDate(r.date, r.date))}</td>
+                            <td class="px-3 py-3 text-right font-bold text-rcOrangeLight">${r.pageViews}</td>
+                            <td class="px-3 py-3 text-right text-sky-400">${r.uniqueVisitors}</td>
+                            <td class="px-3 py-3 text-right text-emerald-400">${r.clickWa}</td>
+                            <td class="px-3 py-3 text-right text-emerald-300">${r.submitBooking}</td>
+                            <td class="px-3 py-3 text-right text-pink-400">${r.clickIg}</td>
+                            <td class="px-3 py-3 text-right text-zinc-200">${r.clickPortfolio}</td>
+                            <td class="px-3 py-3 text-right text-purple-300">${r.clickContent}</td>
+                        </tr>
+                    `).join('');
+                }
+            }
+
+            // 3. RENDER CHART.JS CANVASES
+            if (typeof Chart === 'undefined') return;
+            const accentHex = adminSettings.accentColor || '#F38B1C';
+            const commonGridColor = 'rgba(255, 255, 255, 0.06)';
+            const commonTickColor = '#A1A1AA';
+
+            // Chart A: Ringkasan Overview Mini Chart (7 Hari)
+            const ovSec = document.getElementById('section-ringkasan');
+            const ovCanvas = document.getElementById('overviewAnalyticsChart');
+            if (ovCanvas && ovSec && !ovSec.classList.contains('hidden')) {
+                if (overviewAnalyticsChartInstance) overviewAnalyticsChartInstance.destroy();
+                overviewAnalyticsChartInstance = new Chart(ovCanvas.getContext('2d'), {
+                    type: 'line',
+                    data: {
+                        labels: series7.map(r => formatShortDateLabel(r.date)),
+                        datasets: [
+                            {
+                                label: 'Kunjungan (Views)',
+                                data: series7.map(r => r.pageViews),
+                                borderColor: accentHex,
+                                backgroundColor: 'rgba(243, 139, 28, 0.16)',
+                                borderWidth: 2.5,
+                                tension: 0.35,
+                                fill: true,
+                                pointRadius: 3.5,
+                                pointBackgroundColor: accentHex
+                            },
+                            {
+                                label: 'Klik WA & Booking',
+                                data: series7.map(r => r.clickWa + r.submitBooking),
+                                borderColor: '#34D399',
+                                backgroundColor: 'rgba(52, 211, 153, 0.10)',
+                                borderWidth: 2,
+                                tension: 0.35,
+                                fill: true,
+                                pointRadius: 3,
+                                pointBackgroundColor: '#34D399'
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        interaction: { mode: 'index', intersect: false },
+                        plugins: {
+                            legend: {
+                                labels: { color: '#D4D4D8', font: { size: 11, family: 'Quicksand' }, usePointStyle: true, boxWidth: 8 }
+                            }
+                        },
+                        scales: {
+                            x: { grid: { color: commonGridColor }, ticks: { color: commonTickColor, font: { size: 11 } } },
+                            y: { beginAtZero: true, grid: { color: commonGridColor }, ticks: { color: commonTickColor, precision: 0, font: { size: 11 } } }
+                        }
+                    }
+                });
+            }
+
+            // Render Detailed Charts only when Statistik section is visible
+            const statsSec = document.getElementById('section-statistik');
+            if (!statsSec || statsSec.classList.contains('hidden')) return;
+
+            // Chart B: Detailed Trend Line Chart
+            const trendCanvas = document.getElementById('statsTrendChart');
+            if (trendCanvas) {
+                if (statsTrendChartInstance) statsTrendChartInstance.destroy();
+                statsTrendChartInstance = new Chart(trendCanvas.getContext('2d'), {
+                    type: 'line',
+                    data: {
+                        labels: activeSeries.map(r => formatShortDateLabel(r.date)),
+                        datasets: [
+                            {
+                                label: 'Page Views',
+                                data: activeSeries.map(r => r.pageViews),
+                                borderColor: accentHex,
+                                backgroundColor: 'rgba(243, 139, 28, 0.15)',
+                                borderWidth: 2.5,
+                                tension: 0.35,
+                                fill: true,
+                                pointRadius: activeSeries.length > 15 ? 2 : 3.5,
+                                pointBackgroundColor: accentHex
+                            },
+                            {
+                                label: 'Pengunjung Unik',
+                                data: activeSeries.map(r => r.uniqueVisitors),
+                                borderColor: '#38BDF8',
+                                backgroundColor: 'rgba(56, 189, 248, 0.08)',
+                                borderWidth: 2,
+                                tension: 0.35,
+                                fill: false,
+                                pointRadius: activeSeries.length > 15 ? 2 : 3,
+                                pointBackgroundColor: '#38BDF8'
+                            },
+                            {
+                                label: 'Klik WA & Booking',
+                                data: activeSeries.map(r => r.clickWa + r.submitBooking),
+                                borderColor: '#34D399',
+                                backgroundColor: 'rgba(52, 211, 153, 0.10)',
+                                borderWidth: 2,
+                                tension: 0.35,
+                                fill: true,
+                                pointRadius: activeSeries.length > 15 ? 2 : 3,
+                                pointBackgroundColor: '#34D399'
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        interaction: { mode: 'index', intersect: false },
+                        plugins: {
+                            legend: {
+                                labels: { color: '#E4E4E7', font: { size: 11, family: 'Quicksand' }, usePointStyle: true, boxWidth: 8 }
+                            }
+                        },
+                        scales: {
+                            x: { grid: { color: commonGridColor }, ticks: { color: commonTickColor, font: { size: 11 } } },
+                            y: { beginAtZero: true, grid: { color: commonGridColor }, ticks: { color: commonTickColor, precision: 0, font: { size: 11 } } }
+                        }
+                    }
+                });
+            }
+
+            // Chart C: Clicks Distribution Bar Chart
+            const barCanvas = document.getElementById('statsClicksBarChart');
+            if (barCanvas) {
+                if (statsClicksBarChartInstance) statsClicksBarChartInstance.destroy();
+                statsClicksBarChartInstance = new Chart(barCanvas.getContext('2d'), {
+                    type: 'bar',
+                    data: {
+                        labels: ['Klik WA', 'Form Booking', 'Instagram', 'Portofolio', 'Jurnal/Video'],
+                        datasets: [{
+                            label: 'Jumlah Klik',
+                            data: [totals.wa, totals.booking, totals.ig, totals.portfolio, totals.content],
+                            backgroundColor: ['#34D399', '#10B981', '#EC4899', accentHex, '#A855F7'],
+                            borderRadius: 10,
+                            maxBarThickness: 44
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: {
+                            x: { grid: { display: false }, ticks: { color: '#D4D4D8', font: { size: 11, family: 'Quicksand' } } },
+                            y: { beginAtZero: true, grid: { color: commonGridColor }, ticks: { color: commonTickColor, precision: 0, font: { size: 11 } } }
+                        }
+                    }
+                });
+            }
+
+            // Chart D: Traffic Sources Doughnut Chart
+            const srcCanvas = document.getElementById('statsSourcesDoughnutChart');
+            if (srcCanvas) {
+                if (statsSourcesDoughnutChartInstance) statsSourcesDoughnutChartInstance.destroy();
+                const srcList = (analyticsData.sources || []).filter(s => Number(s.visits) > 0);
+                const hasSources = srcList.length > 0;
+                statsSourcesDoughnutChartInstance = new Chart(srcCanvas.getContext('2d'), {
+                    type: 'doughnut',
+                    data: {
+                        labels: hasSources ? srcList.map(s => s.source) : ['Belum ada data'],
+                        datasets: [{
+                            data: hasSources ? srcList.map(s => Number(s.visits) || 0) : [1],
+                            backgroundColor: hasSources
+                                ? ['#E1306C', '#F38B1C', '#38BDF8', '#34D399', '#A855F7', '#FACC15', '#71717A']
+                                : ['rgba(255,255,255,0.08)'],
+                            borderColor: '#0B0B0B',
+                            borderWidth: 3
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        cutout: '64%',
+                        plugins: {
+                            legend: {
+                                position: 'right',
+                                labels: { color: '#D4D4D8', font: { size: 11, family: 'Quicksand' }, usePointStyle: true, boxWidth: 8 }
+                            },
+                            tooltip: { enabled: hasSources }
+                        }
+                    }
+                });
+            }
+        }
+
+        // ---------------------------------------------------------
         // 10. INITIALIZATION ON WINDOW LOAD
         // ---------------------------------------------------------
         window.onload = function() {
             loadStateFromStorage();
+            loadAnalyticsCache();
             syncPublicLocalCache();
             checkLockState();
             startAutoLockWatcher();
             renderAll();
+            renderAnalyticsUI();
             pullFromCloud();
+            fetchAnalyticsData(false);
 
             ['testimonialNameInput', 'testimonialLocationInput', 'testimonialQuoteInput'].forEach(id => {
                 const el = document.getElementById(id);
