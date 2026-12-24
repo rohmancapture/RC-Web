@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="id" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Feedback | Rohman Capture</title>
+    <meta name="description" content="Aku mau denger pemikiran atau masukan kamu tentang bagaimana aku dapat meningkatkan pengalaman kamu bersama Rohman Capture !">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#0B0B0B">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="../favicon.png">
+    <link rel="apple-touch-icon" href="https://rohmancapture.com/favicon.png">
+
+    <!-- Open Graph / WhatsApp Link Preview -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:site_name" content="Rohman Capture">
+    <meta property="og:url" content="https://rohmancapture.com/feedback/">
+    <meta property="og:title" content="Client Feedback | Rohman Capture">
+    <meta property="og:description" content="Aku mau denger pemikiran atau masukan kamu tentang bagaimana aku dapat meningkatkan pengalaman kamu bersama Rohman Capture !">
+    <meta property="og:image" content="https://rohmancapture.com/feedback/og-feedback.jpg?v=1">
+    <meta property="og:image:secure_url" content="https://rohmancapture.com/feedback/og-feedback.jpg?v=1">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Client Feedback | Rohman Capture">
+    <meta itemprop="image" content="https://rohmancapture.com/feedback/og-feedback.jpg?v=1">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Client Feedback | Rohman Capture">
+    <meta name="twitter:description" content="Bagikan pengalaman & masukan kamu setelah sesi foto bareng Rohman Capture.">
+    <meta name="twitter:image" content="https://rohmancapture.com/feedback/og-feedback.jpg?v=1">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Quicksand & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        rcBlack: '#010101',
+                        rcSurface: '#0B0B0B',
+                        rcCard: '#121212',
+                        rcBorder: 'rgba(255, 255, 255, 0.08)',
+                        rcBorderHover: 'rgba(255, 255, 255, 0.16)',
+                        rcOrange: '#F38B1C',
+                        rcOrangeHover: '#FF9F38',
+                        rcOrangeLight: '#FFB356',
+                        rcText: '#F8FAFC',
+                        rcMuted: '#A1A1AA'
+                    },
+                    fontFamily: {
+                        heading: ['"Quicksand"', 'sans-serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        soft: ['"Quicksand"', 'sans-serif']
+                    },
+                    boxShadow: {
+                        'orange-glow': '0 10px 30px -5px rgba(243, 139, 28, 0.36)',
+                        'heart-glow': '0 0 20px rgba(244, 63, 94, 0.45)'
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        body {
+            background-color: #010101;
+            color: #F8FAFC;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-image:
+                radial-gradient(circle at 15% 10%, rgba(243, 139, 28, 0.14), transparent 36%),
+                radial-gradient(circle at 85% 90%, rgba(243, 139, 28, 0.10), transparent 38%),
+                linear-gradient(to right, rgba(255,255,255,0.025) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255,255,255,0.025) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, .font-soft {
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        .pill-btn {
+            transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .cat-pill.active {
+            background-color: #F38B1C;
+            color: #010101;
+            border-color: #F38B1C;
+            box-shadow: 0 6px 20px -4px rgba(243, 139, 28, 0.45);
+        }
+
+        .love-btn {
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease, filter 0.2s ease;
+        }
+
+        .love-btn:hover {
+            transform: scale(1.18);
+        }
+
+        .love-btn.active {
+            color: #F43F5E;
+            filter: drop-shadow(0 0 10px rgba(244, 63, 94, 0.55));
+            transform: scale(1.1);
+        }
+
+        .love-btn.preview {
+            color: #FB7185;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-up {
+            animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes popHeart {
+            0% { transform: scale(0.9); }
+            50% { transform: scale(1.28); }
+            100% { transform: scale(1.1); }
+        }
+
+        .love-pop {
+            animation: popHeart 0.28s ease;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-rcOrange selection:text-rcBlack">
+
+    <!-- TOP BAR -->
+    <header class="sticky top-0 z-30 border-b border-rcBorder bg-rcBlack/80 backdrop-blur-xl">
+        <div class="max-w-2xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+            <a href="https://rohmancapture.com/" class="flex items-center gap-2.5 group">
+                <div class="bg-rcCard border border-rcOrange/35 px-2.5 py-1.5 rounded-xl flex items-center justify-center">
+                    <img
+                        src="../ROHMAN CAPTURE LOGO 2024-08.png"
+                        alt="Rohman Capture"
+                        class="h-6 w-auto object-contain"
+                        onerror="this.style.display='none'; document.getElementById('fallbackHeaderSvg').classList.remove('hidden');"
+                    >
+                    <svg id="fallbackHeaderSvg" class="hidden h-5 w-auto fill-rcOrange" viewBox="0 0 185 88" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M22 14 H78 C108 14 122 28 119 48 C116 63 125 69 144 69 H180 L165 85 H136 C97 85 80 66 84 42 C86 31 78 30 62 30 H8 L22 14 Z"/>
+                        <circle cx="148" cy="44" r="10.5"/>
+                    </svg>
+                </div>
+                <div class="leading-tight">
+                    <div class="font-soft font-bold text-sm text-white group-hover:text-rcOrangeLight transition">ROHMAN <span class="text-rcOrange">CAPTURE</span></div>
+                    <div class="text-[10px] text-rcMuted">Fotografer Jakarta Timur</div>
+                </div>
+            </a>
+
+            <a
+                href="https://rohmancapture.com/"
+                class="pill-btn px-3.5 py-1.5 rounded-full bg-rcCard hover:bg-rcSurface border border-rcBorderHover text-zinc-300 hover:text-white text-xs font-soft font-bold inline-flex items-center gap-1.5"
+            >
+                <i class="fa-solid fa-arrow-left text-[10px] text-rcOrange"></i>
+                <span>Website</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="max-w-2xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+
+        <!-- FORM CARD CONTAINER -->
+        <div id="feedbackFormWrapper" class="fade-up space-y-6">
+
+            <!-- HEADER BANNER -->
+            <div class="bg-rcSurface border border-rcBorder rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+                <div class="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-rcOrange/10 blur-3xl pointer-events-none"></div>
+                <div class="relative space-y-3">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-rcOrange/15 border border-rcOrange/30 text-rcOrangeLight text-xs font-soft font-bold">
+                        <i class="fa-solid fa-heart text-rose-400"></i>
+                        <span>Suara Kamu Sangat Berarti</span>
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl font-bold text-white leading-tight">
+                        Client Feedback <span class="text-rcOrange">|</span> Rohman Capture
+                    </h1>
+                    <p class="text-xs sm:text-sm text-rcMuted leading-relaxed">
+                        Aku mau denger pemikiran atau masukan kamu tentang bagaimana aku dapat meningkatkan pengalaman kamu bersama Rohman Capture !
+                    </p>
+                </div>
+            </div>
+
+            <!-- FEEDBACK FORM -->
+            <form id="clientFeedbackForm" onsubmit="handleFeedbackSubmit(event)" class="bg-rcSurface border border-rcBorder rounded-3xl p-6 sm:p-8 space-y-7" novalidate>
+
+                <!-- 1. NAMA -->
+                <div class="space-y-2">
+                    <label for="fbName" class="block text-sm font-soft font-bold text-white">
+                        Nama <span class="text-rcOrange">*</span>
+                    </label>
+                    <input
+                        type="text"
+                        id="fbName"
+                        name="name"
+                        required
+                        maxlength="100"
+                        placeholder="Tulis nama panggilan atau nama lengkap kamu..."
+                        class="w-full px-4 py-3.5 rounded-2xl bg-rcCard border border-rcBorderHover text-white placeholder-zinc-500 text-sm focus:outline-none focus:border-rcOrange transition"
+                    >
+                </div>
+
+                <!-- 2. KATEGORI SESI -->
+                <div class="space-y-2.5">
+                    <label class="block text-sm font-soft font-bold text-white">
+                        Kategori Sesi <span class="text-rcOrange">*</span>
+                    </label>
+                    <input type="hidden" id="fbCategory" name="category" value="Engagement">
+                    <div id="categoryPillsWrap" class="flex flex-wrap gap-2">
+                        <button type="button" onclick="selectCategory('Engagement')" data-cat="Engagement" class="cat-pill active pill-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-soft font-bold border border-rcBorderHover bg-rcCard text-zinc-300 hover:text-white cursor-pointer">
+                            Engagement
+                        </button>
+                        <button type="button" onclick="selectCategory('Prewedding')" data-cat="Prewedding" class="cat-pill pill-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-soft font-bold border border-rcBorderHover bg-rcCard text-zinc-300 hover:text-white cursor-pointer">
+                            Prewedding
+                        </button>
+                        <button type="button" onclick="selectCategory('Graduation')" data-cat="Graduation" class="cat-pill pill-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-soft font-bold border border-rcBorderHover bg-rcCard text-zinc-300 hover:text-white cursor-pointer">
+                            Graduation
+                        </button>
+                        <button type="button" onclick="selectCategory('Event')" data-cat="Event" class="cat-pill pill-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-soft font-bold border border-rcBorderHover bg-rcCard text-zinc-300 hover:text-white cursor-pointer">
+                            Event
+                        </button>
+                        <button type="button" onclick="selectCategory('Yearbook')" data-cat="Yearbook" class="cat-pill pill-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-soft font-bold border border-rcBorderHover bg-rcCard text-zinc-300 hover:text-white cursor-pointer">
+                            Yearbook
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 3. RATING KEPUASAN KESELURUHAN (LOVE 1-5) -->
+                <div class="p-5 rounded-2xl bg-rcCard/80 border border-rcBorder space-y-3">
+                    <label class="block text-sm font-soft font-bold text-white leading-snug">
+                        Seberapa puas Kamu secara keseluruhan dengan layanan foto dari Rohman Capture ? <span class="text-rcOrange">*</span>
+                    </label>
+                    <input type="hidden" id="fbOverallRating" name="overallRating" value="0">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+                        <div id="overallLoveGroup" class="flex items-center gap-3" role="radiogroup" aria-label="Rating Kepuasan Layanan">
+                            <button type="button" onclick="setLoveRating('overall', 1)" onmouseenter="previewLove('overall', 1)" onmouseleave="clearLovePreview('overall')" data-val="1" class="love-btn text-3xl text-zinc-700 cursor-pointer focus:outline-none" aria-label="1 dari 5"><i class="fa-solid fa-heart"></i></button>
+                            <button type="button" onclick="setLoveRating('overall', 2)" onmouseenter="previewLove('overall', 2)" onmouseleave="clearLovePreview('overall')" data-val="2" class="love-btn text-3xl text-zinc-700 cursor-pointer focus:outline-none" aria-label="2 dari 5"><i class="fa-solid fa-heart"></i></button>
+                            <button type="button" onclick="setLoveRating('overall', 3)" onmouseenter="previewLove('overall', 3)" onmouseleave="clearLovePreview('overall')" data-val="3" class="love-btn text-3xl text-zinc-700 cursor-pointer focus:outline-none" aria-label="3 dari 5"><i class="fa-solid fa-heart"></i></button>
+                            <button type="button" onclick="setLoveRating('overall', 4)" onmouseenter="previewLove('overall', 4)" onmouseleave="clearLovePreview('overall')" data-val="4" class="love-btn text-3xl text-zinc-700 cursor-pointer focus:outline-none" aria-label="4 dari 5"><i class="fa-solid fa-heart"></i></button>
+                            <button type="button" onclick="setLoveRating('overall', 5)" onmouseenter="previewLove('overall', 5)" onmouseleave="clearLovePreview('overall')" data-val="5" class="love-btn text-3xl text-zinc-700 cursor-pointer focus:outline-none" aria-label="5 dari 5"><i class="fa-solid fa-heart"></i></button>
+                        </div>
+                        <span id="overallLoveLabel" class="text-xs font-soft font-bold text-rcMuted">Pilih 1 – 5 love</span>
+                    </div>
+                </div>
+
+                <!-- 4. KESAN SELAMA BEKERJASAMA -->
+                <div class="space-y-2">
+                    <label for="fbImpression" class="block text-sm font-soft font-bold text-white leading-snug">
+                        Kasih tau kesan yang kamu dapatkan selama bekerjasama dengan Rohman Capture <span class="text-rcOrange">*</span>
+                    </label>
+                    <textarea
+                        id="fbImpression"
+                        name="impression"
+                        rows="4"
+                        required
+                        maxlength="2000"
+                        placeholder="Ceritain pengalaman kamu saat sesi foto — mulai dari komunikasi, arahan pose, sampai suasana selama pemotretan..."
+                        class="w-full px-4 py-3.5 rounded-2xl bg-rcCard border border-rcBorderHover text-white placeholder-zinc-500 text-sm focus:outline-none focus:border-rcOrange transition resize-y"
+                    ></textarea>
+                </div>
+
+                <!-- 5. RATING HASIL EDITAN FOTO (LOVE 1-5) -->
+                <div class="p-5 rounded-2xl bg-rcCard/80 border border-rcBorder space-y-3">
+                    <label class="block text-sm font-soft font-bold text-white leading-snug">
+                        Bagaimana hasil editan foto Rohman Capture? <span class="text-rcOrange">*</span>
+                    </label>
+                    <input type="hidden" id="fbEditingRating" name="editingRating" value="0">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+                        <div id="editingLoveGroup" class="flex items-center gap-3" role="radiogroup" aria-label="Rating Hasil Editan">
+                            <button type="button" onclick="setLoveRating('editing', 1)" onmouseenter="previewLove('editing', 1)" onmouseleave="clearLovePreview('editing')" data-val="1" class="love-btn text-3xl text-zinc-700 cursor-pointer focus:outline-none" aria-label="1 dari 5"><i class="fa-solid fa-heart"></i></button>
+                            <button type="button" onclick="setLoveRating('editing', 2)" onmouseenter="previewLove('editing', 2)" onmouseleave="clearLovePreview('editing')" data-val="2" class="love-btn text-3xl text-zinc-700 cursor-pointer focus:outline-none" aria-label="2 dari 5"><i class="fa-solid fa-heart"></i></button>
+                            <button type="button" onclick="setLoveRating('editing', 3)" onmouseenter="previewLove('editing', 3)" onmouseleave="clearLovePreview('editing')" data-val="3" class="love-btn text-3xl text-zinc-700 cursor-pointer focus:outline-none" aria-label="3 dari 5"><i class="fa-solid fa-heart"></i></button>
+                            <button type="button" onclick="setLoveRating('editing', 4)" onmouseenter="previewLove('editing', 4)" onmouseleave="clearLovePreview('editing')" data-val="4" class="love-btn text-3xl text-zinc-700 cursor-pointer focus:outline-none" aria-label="4 dari 5"><i class="fa-solid fa-heart"></i></button>
+                            <button type="button" onclick="setLoveRating('editing', 5)" onmouseenter="previewLove('editing', 5)" onmouseleave="clearLovePreview('editing')" data-val="5" class="love-btn text-3xl text-zinc-700 cursor-pointer focus:outline-none" aria-label="5 dari 5"><i class="fa-solid fa-heart"></i></button>
+                        </div>
+                        <span id="editingLoveLabel" class="text-xs font-soft font-bold text-rcMuted">Pilih 1 – 5 love</span>
+                    </div>
+                </div>
+
+                <!-- 6. APA YANG KURANG DARI HASIL EDITAN -->
+                <div class="space-y-2">
+                    <label for="fbEditingCritique" class="block text-sm font-soft font-bold text-white leading-snug">
+                        Apa yang kurang dari hasil editan foto Rohman Capture?
+                    </label>
+                    <textarea
+                        id="fbEditingCritique"
+                        name="editingCritique"
+                        rows="3"
+                        maxlength="1500"
+                        placeholder="Jujur aja gak apa-apa banget! Misal warna/tone, pencahayaan, retouch, atau kalau udah pas banget boleh tulis 'Udah pas'..."
+                        class="w-full px-4 py-3.5 rounded-2xl bg-rcCard border border-rcBorderHover text-white placeholder-zinc-500 text-sm focus:outline-none focus:border-rcOrange transition resize-y"
+                    ></textarea>
+                </div>
+
+                <!-- 7. SARAN IMPROVEMENT (OPTIONAL) -->
+                <div class="space-y-2">
+                    <label for="fbImprovement" class="block text-sm font-soft font-bold text-white leading-snug">
+                        Kasih saran untuk improvement Rohman Capture <span class="text-xs font-normal text-rcMuted">(Optional)</span>
+                    </label>
+                    <textarea
+                        id="fbImprovement"
+                        name="improvement"
+                        rows="3"
+                        maxlength="1500"
+                        placeholder="Ada ide atau masukan biar layanan Rohman Capture makin keren ke depannya?"
+                        class="w-full px-4 py-3.5 rounded-2xl bg-rcCard border border-rcBorderHover text-white placeholder-zinc-500 text-sm focus:outline-none focus:border-rcOrange transition resize-y"
+                    ></textarea>
+                </div>
+
+                <!-- 8. CENTANG IZIN TAYANG TESTIMONI -->
+                <label for="fbAllowPublish" class="flex items-start gap-3.5 p-4 rounded-2xl bg-rcCard/80 border border-rcBorder hover:border-rcOrange/40 cursor-pointer transition select-none">
+                    <input
+                        type="checkbox"
+                        id="fbAllowPublish"
+                        name="allowPublish"
+                        checked
+                        class="mt-0.5 w-5 h-5 rounded-md accent-[#F38B1C] cursor-pointer shrink-0"
+                    >
+                    <div class="space-y-0.5">
+                        <div class="text-sm font-soft font-bold text-white">Izin Tayang Testimoni di Website</div>
+                        <p class="text-xs text-rcMuted leading-relaxed">
+                            Saya mengizinkan nama dan kesan saya ditampilkan pada halaman testimoni <span class="text-rcOrangeLight font-semibold">rohmancapture.com</span>. *(Saran & masukan kekurangan editan tetap bersifat privat hanya untuk Rohman Capture).*
+                        </p>
+                    </div>
+                </label>
+
+                <!-- INLINE ERROR BOX -->
+                <div id="fbErrorBox" class="hidden p-4 rounded-2xl bg-red-500/15 border border-red-500/40 text-xs sm:text-sm text-red-300 font-soft font-semibold flex items-center gap-2.5">
+                    <i class="fa-solid fa-circle-exclamation text-red-400 shrink-0"></i>
+                    <span id="fbErrorText"></span>
+                </div>
+
+                <!-- SUBMIT BUTTON -->
+                <button
+                    type="submit"
+                    id="fbSubmitBtn"
+                    class="pill-btn w-full py-4 px-6 rounded-full bg-rcOrange hover:bg-rcOrangeHover text-rcBlack font-soft font-bold text-sm sm:text-base shadow-orange-glow flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+                >
+                    <i id="fbSubmitIcon" class="fa-solid fa-paper-plane"></i>
+                    <span id="fbSubmitText">Kirim Feedback</span>
+                </button>
+            </form>
+        </div>
+
+        <!-- SUCCESS / THANK YOU SCREEN -->
+        <div id="feedbackSuccessCard" class="hidden fade-up bg-rcSurface border border-rcOrange/35 rounded-3xl p-8 sm:p-10 text-center space-y-6">
+            <div class="w-20 h-20 rounded-3xl bg-rcOrange/15 border border-rcOrange/40 text-rcOrange flex items-center justify-center mx-auto text-3xl shadow-orange-glow">
+                <i class="fa-solid fa-heart text-rose-400"></i>
+            </div>
+
+            <div class="space-y-2">
+                <h2 class="text-2xl sm:text-3xl font-bold text-white">Terima Kasih Banyak, <span id="successClientName" class="text-rcOrange">Kak</span>!</h2>
+                <p class="text-xs sm:text-sm text-rcMuted max-w-md mx-auto leading-relaxed">
+                    Feedback kamu sudah masuk ke tim <strong class="text-white">Rohman Capture</strong>. Masukan kamu sangat berarti buat bikin layanan & hasil foto kami makin hangat dan berkesan ke depannya.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 max-w-sm mx-auto">
+                <div class="p-3.5 rounded-2xl bg-rcCard border border-rcBorder">
+                    <div class="text-[11px] text-rcMuted font-soft">Layanan Foto</div>
+                    <div id="successOverallSummary" class="text-sm font-bold text-rose-400 mt-1"></div>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-rcCard border border-rcBorder">
+                    <div class="text-[11px] text-rcMuted font-soft">Hasil Editan</div>
+                    <div id="successEditingSummary" class="text-sm font-bold text-rose-400 mt-1"></div>
+                </div>
+            </div>
+
+            <!-- WhatsApp Confirmation Callout -->
+            <div class="p-5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 space-y-3.5 max-w-md mx-auto">
+                <p id="waRedirectCountdownText" class="text-xs text-emerald-300 font-soft font-bold">
+                    <i class="fa-brands fa-whatsapp mr-1 text-sm"></i>
+                    Mengarahkan ke WhatsApp Rohman Capture dalam <span id="waCountdownNum">3</span> detik...
+                </p>
+                <a
+                    id="waConfirmDirectBtn"
+                    href="https://wa.me/6289640047789"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onclick="cancelWaAutoRedirect()"
+                    class="pill-btn w-full py-3.5 px-5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-rcBlack font-soft font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-2 shadow-lg"
+                >
+                    <i class="fa-brands fa-whatsapp text-base"></i>
+                    <span>Konfirmasi ke WhatsApp Rohman Capture</span>
+                </a>
+                <button
+                    type="button"
+                    id="cancelWaAutoBtn"
+                    onclick="cancelWaAutoRedirect()"
+                    class="text-[11px] text-zinc-400 hover:text-white underline cursor-pointer font-soft"
+                >
+                    Tetap di halaman ini saja
+                </button>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
+                <a
+                    href="https://rohmancapture.com/"
+                    class="pill-btn w-full sm:w-auto px-6 py-3 rounded-full bg-rcCard hover:bg-[#191919] text-rcOrangeLight border border-rcOrange/40 font-soft font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-2"
+                >
+                    <i class="fa-solid fa-camera-retro text-rcOrange"></i>
+                    <span>Lihat Portofolio Web</span>
+                </a>
+                <a
+                    href="https://instagram.com/rohman.capture"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="pill-btn w-full sm:w-auto px-6 py-3 rounded-full bg-rcCard hover:bg-[#191919] text-white border border-rcBorderHover font-soft font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-2"
+                >
+                    <i class="fa-brands fa-instagram text-rcOrange"></i>
+                    <span>@rohman.capture</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <footer class="mt-10 text-center text-xs text-zinc-500 font-soft">
+            © 2026 Rohman Capture • Fotografer Jakarta Timur & Jabodetabek
+        </footer>
+    </main>
+
+    <script>
+        const CLOUD_API_URL = "https://script.google.com/macros/s/AKfycby0_4FBvEm8Fx47qVfdF1BFQ5t0kzifkr3eg_gKiVMU8QNbvdaE4QtAzwowSlkLAxwGgw/exec";
+        let activeWaNumber = "089640047789";
+        let waCountdownTimer = null;
+
+        function normalizeWaNumber(raw) {
+            let digits = String(raw || '').replace(/\D/g, '');
+            if (!digits) return '6289640047789';
+            if (digits.startsWith('0')) digits = '62' + digits.slice(1);
+            else if (!digits.startsWith('62')) digits = '62' + digits;
+            return digits;
+        }
+
+        function buildFeedbackConfirmWaUrl(name, category, overallRating, editingRating) {
+            const waDigits = normalizeWaNumber(activeWaNumber);
+            const msg = [
+                `Halo Kak Rohman (Rohman Capture)! 👋`,
+                `Aku *${name}* baru aja isi Client Feedback untuk sesi *${category}* kemarin ya ✨`,
+                ``,
+                `• Kepuasan Layanan: ${overallRating}/5 ❤️`,
+                `• Hasil Editan Foto: ${editingRating}/5 ❤️`,
+                ``,
+                `Semoga Rohman Capture makin sukses dan berkah selalu! 📸🙌`
+            ].join('\n');
+            return `https://wa.me/${waDigits}?text=${encodeURIComponent(msg)}`;
+        }
+
+        function cancelWaAutoRedirect() {
+            if (waCountdownTimer) {
+                clearInterval(waCountdownTimer);
+                waCountdownTimer = null;
+            }
+            const statusEl = document.getElementById('waRedirectCountdownText');
+            const cancelBtn = document.getElementById('cancelWaAutoBtn');
+            if (statusEl) {
+                statusEl.innerHTML = '<i class="fa-brands fa-whatsapp mr-1 text-sm"></i>Klik tombol di bawah untuk kirim konfirmasi cepat ke WA Rohman Capture:';
+            }
+            if (cancelBtn) cancelBtn.classList.add('hidden');
+        }
+
+        function startWaAutoRedirect(waUrl) {
+            const directBtn = document.getElementById('waConfirmDirectBtn');
+            if (directBtn) directBtn.href = waUrl;
+
+            let secondsLeft = 3;
+            const numEl = document.getElementById('waCountdownNum');
+            if (numEl) numEl.textContent = String(secondsLeft);
+
+            if (waCountdownTimer) clearInterval(waCountdownTimer);
+            waCountdownTimer = setInterval(() => {
+                secondsLeft -= 1;
+                if (secondsLeft > 0) {
+                    if (numEl) numEl.textContent = String(secondsLeft);
+                } else {
+                    clearInterval(waCountdownTimer);
+                    waCountdownTimer = null;
+                    const statusEl = document.getElementById('waRedirectCountdownText');
+                    const cancelBtn = document.getElementById('cancelWaAutoBtn');
+                    if (statusEl) {
+                        statusEl.innerHTML = '<i class="fa-brands fa-whatsapp mr-1 text-sm"></i>Membuka WhatsApp... (jika belum terbuka, klik tombol hijau di bawah)';
+                    }
+                    if (cancelBtn) cancelBtn.classList.add('hidden');
+                    window.location.href = waUrl;
+                }
+            }, 1000);
+        }
+
+        async function syncWaNumberFromCloud() {
+            try {
+                const res = await fetch(getEffectiveApiUrl() + '?t=' + Date.now(), { method: 'GET', redirect: 'follow' });
+                const data = await res.json();
+                if (data && data.status === 'ok' && data.publicSettings && data.publicSettings.whatsappNumber) {
+                    activeWaNumber = String(data.publicSettings.whatsappNumber).trim();
+                }
+            } catch (e) {}
+        }
+
+        const LOVE_LABELS = {
+            overall: {
+                1: '1/5 — Perlu banyak perbaikan',
+                2: '2/5 — Cukup, masih bisa lebih baik',
+                3: '3/5 — Oke & menyenangkan',
+                4: '4/5 — Puas banget!',
+                5: '5/5 — Luar biasa puas! ❤️'
+            },
+            editing: {
+                1: '1/5 — Kurang sesuai ekspektasi',
+                2: '2/5 — Cukup, perlu perbaikan tone',
+                3: '3/5 — Bagus & rapi',
+                4: '4/5 — Suka banget sama tone-nya!',
+                5: '5/5 — Sempurna, hangat & natural! ❤️'
+            }
+        };
+
+        const ratingState = {
+            overall: 0,
+            editing: 0
+        };
+
+        function getEffectiveApiUrl() {
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const queryApi = String(params.get('api') || '').trim();
+                if (queryApi && queryApi.startsWith('https://script.google.com/')) {
+                    return queryApi;
+                }
+            } catch (e) {}
+            return CLOUD_API_URL;
+        }
+
+        function selectCategory(cat) {
+            const hidden = document.getElementById('fbCategory');
+            if (hidden) hidden.value = cat;
+            document.querySelectorAll('.cat-pill').forEach(btn => {
+                const isActive = btn.getAttribute('data-cat') === cat;
+                if (isActive) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+        }
+
+        function renderLoveGroup(groupKey, activeVal, previewVal = 0) {
+            const groupEl = document.getElementById(groupKey + 'LoveGroup');
+            const labelEl = document.getElementById(groupKey + 'LoveLabel');
+            if (!groupEl) return;
+
+            const displayVal = previewVal || activeVal;
+            groupEl.querySelectorAll('.love-btn').forEach(btn => {
+                const v = Number(btn.getAttribute('data-val'));
+                btn.classList.remove('active', 'preview');
+                if (previewVal > 0) {
+                    if (v <= previewVal) btn.classList.add('preview');
+                } else if (v <= activeVal) {
+                    btn.classList.add('active');
+                }
+            });
+
+            if (labelEl) {
+                if (displayVal > 0 && LOVE_LABELS[groupKey] && LOVE_LABELS[groupKey][displayVal]) {
+                    labelEl.textContent = LOVE_LABELS[groupKey][displayVal];
+                    labelEl.classList.remove('text-rcMuted');
+                    labelEl.classList.add('text-rose-400');
+                } else {
+                    labelEl.textContent = 'Pilih 1 – 5 love';
+                    labelEl.classList.add('text-rcMuted');
+                    labelEl.classList.remove('text-rose-400');
+                }
+            }
+        }
+
+        function setLoveRating(groupKey, val) {
+            ratingState[groupKey] = val;
+            const inputEl = document.getElementById(groupKey === 'overall' ? 'fbOverallRating' : 'fbEditingRating');
+            if (inputEl) inputEl.value = String(val);
+
+            renderLoveGroup(groupKey, val, 0);
+
+            const groupEl = document.getElementById(groupKey + 'LoveGroup');
+            if (groupEl) {
+                const clicked = groupEl.querySelector(`.love-btn[data-val="${val}"]`);
+                if (clicked) {
+                    clicked.classList.remove('love-pop');
+                    void clicked.offsetWidth;
+                    clicked.classList.add('love-pop');
+                }
+            }
+            hideError();
+        }
+
+        function previewLove(groupKey, val) {
+            renderLoveGroup(groupKey, ratingState[groupKey], val);
+        }
+
+        function clearLovePreview(groupKey) {
+            renderLoveGroup(groupKey, ratingState[groupKey], 0);
+        }
+
+        function showError(msg) {
+            const box = document.getElementById('fbErrorBox');
+            const text = document.getElementById('fbErrorText');
+            if (text) text.textContent = msg;
+            if (box) {
+                box.classList.remove('hidden');
+                box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        function hideError() {
+            const box = document.getElementById('fbErrorBox');
+            if (box) box.classList.add('hidden');
+        }
+
+        function renderHeartIcons(count) {
+            let html = '';
+            for (let i = 1; i <= 5; i++) {
+                html += `<i class="fa-solid fa-heart ${i <= count ? 'text-rose-400' : 'text-zinc-700'} mx-0.5"></i>`;
+            }
+            return html;
+        }
+
+        async function handleFeedbackSubmit(event) {
+            event.preventDefault();
+            hideError();
+
+            const name = (document.getElementById('fbName')?.value || '').trim();
+            const category = (document.getElementById('fbCategory')?.value || 'Engagement').trim();
+            const overallRating = Number(ratingState.overall) || 0;
+            const impression = (document.getElementById('fbImpression')?.value || '').trim();
+            const editingRating = Number(ratingState.editing) || 0;
+            const editingCritique = (document.getElementById('fbEditingCritique')?.value || '').trim();
+            const improvement = (document.getElementById('fbImprovement')?.value || '').trim();
+            const allowPublish = Boolean(document.getElementById('fbAllowPublish')?.checked);
+
+            if (!name) {
+                showError('Nama kamu wajib diisi dulu ya.');
+                document.getElementById('fbName')?.focus();
+                return;
+            }
+            if (overallRating < 1 || overallRating > 5) {
+                showError('Pilih dulu rating love (1–5) untuk kepuasan keseluruhan layanan foto ya.');
+                return;
+            }
+            if (!impression) {
+                showError('Yuk ceritain singkat kesan kamu selama bekerjasama dengan Rohman Capture.');
+                document.getElementById('fbImpression')?.focus();
+                return;
+            }
+            if (editingRating < 1 || editingRating > 5) {
+                showError('Pilih dulu rating love (1–5) untuk hasil editan foto ya.');
+                return;
+            }
+
+            const btn = document.getElementById('fbSubmitBtn');
+            const icon = document.getElementById('fbSubmitIcon');
+            const text = document.getElementById('fbSubmitText');
+            if (btn) btn.disabled = true;
+            if (icon) icon.className = 'fa-solid fa-spinner fa-spin';
+            if (text) text.textContent = 'Mengirim Feedback...';
+
+            try {
+                const res = await fetch(getEffectiveApiUrl(), {
+                    method: 'POST',
+                    redirect: 'follow',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({
+                        action: 'submitFeedback',
+                        name,
+                        category,
+                        overallRating,
+                        impression,
+                        editingRating,
+                        editingCritique,
+                        improvement,
+                        allowPublish
+                    })
+                });
+
+                const result = await res.json();
+                if (result && result.status === 'ok') {
+                    document.getElementById('feedbackFormWrapper')?.classList.add('hidden');
+                    const successCard = document.getElementById('feedbackSuccessCard');
+                    if (successCard) successCard.classList.remove('hidden');
+
+                    const nameEl = document.getElementById('successClientName');
+                    if (nameEl) nameEl.textContent = name;
+                    const ovSum = document.getElementById('successOverallSummary');
+                    if (ovSum) ovSum.innerHTML = renderHeartIcons(overallRating);
+                    const edSum = document.getElementById('successEditingSummary');
+                    if (edSum) edSum.innerHTML = renderHeartIcons(editingRating);
+
+                    const waConfirmUrl = buildFeedbackConfirmWaUrl(name, category, overallRating, editingRating);
+                    startWaAutoRedirect(waConfirmUrl);
+
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                } else {
+                    throw new Error((result && result.message) || 'Server gagal menyimpan feedback.');
+                }
+            } catch (err) {
+                showError('Gagal mengirim feedback: ' + (err.message || 'Coba cek koneksi internet lalu kirim ulang.'));
+                if (btn) btn.disabled = false;
+                if (icon) icon.className = 'fa-solid fa-paper-plane';
+                if (text) text.textContent = 'Kirim Feedback';
+            }
+        }
+
+        // Prefill dari URL query (?nama=...&kategori=...) biar makin praktis pas dikirim dari WA
+        function applyUrlPrefill() {
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const nama = String(params.get('nama') || params.get('name') || '').trim();
+                const kategori = String(params.get('kategori') || params.get('category') || '').trim();
+
+                if (nama) {
+                    const nameInput = document.getElementById('fbName');
+                    if (nameInput) nameInput.value = nama;
+                }
+                if (kategori) {
+                    const validCats = ['Engagement', 'Prewedding', 'Graduation', 'Event', 'Yearbook'];
+                    const matched = validCats.find(c => c.toLowerCase() === kategori.toLowerCase());
+                    if (matched) selectCategory(matched);
+                }
+            } catch (e) {}
+        }
+
+        function initFeedbackPage() {
+            applyUrlPrefill();
+            syncWaNumberFromCloud();
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initFeedbackPage);
+        } else {
+            initFeedbackPage();
+        }
+    </script>
+</body>
+</html>

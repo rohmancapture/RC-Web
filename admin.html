@@ -613,6 +613,18 @@
                         </button>
 
                         <button
+                            onclick="switchSection('feedback')"
+                            data-nav="feedback"
+                            class="sidebar-item w-full flex items-center justify-between px-4 py-2.5 rounded-full text-sm font-semibold text-zinc-300 hover:bg-rcCard hover:text-white cursor-pointer"
+                        >
+                            <span class="flex items-center gap-3.5">
+                                <i class="fa-solid fa-heart w-4 text-center text-rose-400"></i>
+                                <span>Feedback Klien</span>
+                            </span>
+                            <span id="sidebarFeedbackBadge" class="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 text-[11px] font-bold">0</span>
+                        </button>
+
+                        <button
                             onclick="switchSection('konten')"
                             data-nav="konten"
                             class="sidebar-item w-full flex items-center justify-between px-4 py-2.5 rounded-full text-sm font-semibold text-zinc-300 hover:bg-rcCard hover:text-white cursor-pointer"
@@ -1489,6 +1501,169 @@
                     <!-- Responsive Testimonials Cards Grid -->
                     <div id="adminTestimonialsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                         <!-- Rendered dynamically -->
+                    </div>
+                </section>
+
+                <!-- =====================================================
+                     SECTION 3A-2: INBOX CLIENT FEEDBACK (ROHMANCAPTURE.COM/FEEDBACK)
+                ====================================================== -->
+                <section id="section-feedback" class="hidden section-animate space-y-7">
+                    <!-- Header Banner -->
+                    <div class="bg-rcSurface border border-rcBorder rounded-3xl p-6 sm:p-7 space-y-5">
+                        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                            <div class="space-y-1">
+                                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/15 text-rose-300 text-xs font-bold">
+                                    <i class="fa-solid fa-heart"></i> Client Feedback • rohmancapture.com/feedback
+                                </div>
+                                <h2 class="text-2xl sm:text-3xl font-bold text-white">Inbox Feedback Klien</h2>
+                                <p class="text-xs sm:text-sm text-rcMuted font-sans">
+                                    Baca masukan klien, rating layanan & hasil editan, lalu terbitkan ulasan terbaik ke Testimoni website dalam 1 klik.
+                                </p>
+                            </div>
+
+                            <div class="flex flex-wrap items-center gap-2 shrink-0">
+                                <button
+                                    type="button"
+                                    onclick="copyFeedbackFormLink(false)"
+                                    class="pill-btn px-4 py-2.5 rounded-full bg-rcCard hover:bg-[#191919] text-rcOrangeLight border border-rcOrange/45 hover:border-rcOrange font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer"
+                                >
+                                    <i class="fa-regular fa-copy text-rcOrange"></i>
+                                    <span>Salin Link Form</span>
+                                </button>
+                                <a
+                                    href="https://rohmancapture.com/feedback/"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="pill-btn px-4 py-2.5 rounded-full bg-rcCard hover:bg-[#191919] text-zinc-200 border border-rcBorderHover font-bold text-xs inline-flex items-center gap-1.5"
+                                >
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-rcOrange"></i>
+                                    <span>Buka Form</span>
+                                </a>
+                                <button
+                                    type="button"
+                                    onclick="fetchFeedbacksData(true)"
+                                    style="background-color: var(--accent, #F38B1C); color: #010101;"
+                                    class="btn-orange-solid pill-btn px-4 py-2.5 rounded-full bg-rcOrange hover:bg-rcOrangeHover text-rcBlack font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer"
+                                >
+                                    <i id="feedbackRefreshIcon" class="fa-solid fa-rotate"></i>
+                                    <span>Refresh</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Mini Generator Link Pre-fill & Kirim WA ke Klien -->
+                        <div class="p-4 sm:p-5 rounded-2xl bg-rcCard/80 border border-rcBorder space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="text-xs font-soft font-bold text-white flex items-center gap-2">
+                                    <i class="fa-brands fa-whatsapp text-emerald-400 text-sm"></i>
+                                    <span>Kirim Link Feedback Cepat ke Klien (Auto-Isi Nama & Kategori)</span>
+                                </div>
+                                <span class="text-[11px] text-rcMuted font-sans hidden sm:inline">Opsional — bikin klien makin gampang isi form</span>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+                                <input
+                                    type="text"
+                                    id="fbGenClientName"
+                                    placeholder="Nama klien (contoh: Dhamar)"
+                                    class="sm:col-span-4 px-3.5 py-2.5 rounded-xl bg-rcSurface border border-rcBorderHover text-white placeholder-zinc-500 text-xs focus:outline-none focus:border-rcOrange"
+                                >
+                                <select
+                                    id="fbGenCategory"
+                                    class="sm:col-span-3 px-3.5 py-2.5 rounded-xl bg-rcSurface border border-rcBorderHover text-white text-xs focus:outline-none focus:border-rcOrange"
+                                >
+                                    <option value="Engagement">Engagement</option>
+                                    <option value="Prewedding">Prewedding</option>
+                                    <option value="Graduation">Graduation</option>
+                                    <option value="Event">Event</option>
+                                    <option value="Yearbook">Yearbook</option>
+                                </select>
+                                <button
+                                    type="button"
+                                    onclick="copyFeedbackFormLink(true)"
+                                    class="sm:col-span-2 pill-btn px-3.5 py-2.5 rounded-xl bg-rcSurface hover:bg-[#191919] text-zinc-200 border border-rcBorderHover text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                                >
+                                    <i class="fa-regular fa-copy text-rcOrange"></i>
+                                    <span>Salin Link</span>
+                                </button>
+                                <button
+                                    type="button"
+                                    onclick="shareFeedbackLinkViaWhatsApp()"
+                                    class="sm:col-span-3 pill-btn px-3.5 py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                                >
+                                    <i class="fa-brands fa-whatsapp text-sm"></i>
+                                    <span>Kirim via WA</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Feedback Connection Notice -->
+                        <div id="feedbackConnectionNotice" class="hidden p-4 rounded-2xl bg-rcOrange/10 border border-rcOrange/30 text-xs text-zinc-200 font-sans leading-relaxed"></div>
+                    </div>
+
+                    <!-- 4 SUMMARY KPI CARDS -->
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="bg-rcSurface border border-rcBorder rounded-2xl p-5 flex flex-col justify-between">
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="text-xs font-bold text-rcMuted">Total Feedback</span>
+                                <span class="w-8 h-8 rounded-xl bg-rcOrange/15 text-rcOrange flex items-center justify-center"><i class="fa-solid fa-inbox text-xs"></i></span>
+                            </div>
+                            <div id="fbStatTotal" class="text-2xl sm:text-3xl font-bold text-white">0</div>
+                            <p id="fbStatNewBadge" class="text-[11px] text-rcOrangeLight mt-1 font-sans">0 baru masuk</p>
+                        </div>
+
+                        <div class="bg-rcSurface border border-rcBorder rounded-2xl p-5 flex flex-col justify-between">
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="text-xs font-bold text-rcMuted">Kepuasan Layanan</span>
+                                <span class="w-8 h-8 rounded-xl bg-rose-500/15 text-rose-400 flex items-center justify-center"><i class="fa-solid fa-heart text-xs"></i></span>
+                            </div>
+                            <div id="fbStatAvgOverall" class="text-2xl sm:text-3xl font-bold text-rose-400">0.0 <span class="text-sm text-rcMuted font-normal">/ 5</span></div>
+                            <p class="text-[11px] text-zinc-400 mt-1 font-sans">Rata-rata rating love</p>
+                        </div>
+
+                        <div class="bg-rcSurface border border-rcBorder rounded-2xl p-5 flex flex-col justify-between">
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="text-xs font-bold text-rcMuted">Hasil Editan Foto</span>
+                                <span class="w-8 h-8 rounded-xl bg-pink-500/15 text-pink-400 flex items-center justify-center"><i class="fa-solid fa-wand-magic-sparkles text-xs"></i></span>
+                            </div>
+                            <div id="fbStatAvgEditing" class="text-2xl sm:text-3xl font-bold text-pink-400">0.0 <span class="text-sm text-rcMuted font-normal">/ 5</span></div>
+                            <p class="text-[11px] text-zinc-400 mt-1 font-sans">Rata-rata tone & edit</p>
+                        </div>
+
+                        <div class="bg-rcSurface border border-rcBorder rounded-2xl p-5 flex flex-col justify-between">
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="text-xs font-bold text-rcMuted">Testimoni Web</span>
+                                <span class="w-8 h-8 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center"><i class="fa-solid fa-circle-check text-xs"></i></span>
+                            </div>
+                            <div id="fbStatPublishedCount" class="text-2xl sm:text-3xl font-bold text-emerald-400">0</div>
+                            <p id="fbStatAllowPublishText" class="text-[11px] text-zinc-400 mt-1 font-sans">0 klien izinkan tayang</p>
+                        </div>
+                    </div>
+
+                    <!-- Filter Bar & Search -->
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" onclick="setFeedbackFilter('all')" data-fbfilter="all" class="fb-filter-pill filter-pill active px-4 py-2 rounded-full text-xs font-bold border border-rcBorderHover cursor-pointer">Semua</button>
+                            <button type="button" onclick="setFeedbackFilter('new')" data-fbfilter="new" class="fb-filter-pill filter-pill px-4 py-2 rounded-full text-xs font-semibold bg-rcCard text-zinc-300 border border-rcBorderHover hover:text-white cursor-pointer">Baru</button>
+                            <button type="button" onclick="setFeedbackFilter('allow')" data-fbfilter="allow" class="fb-filter-pill filter-pill px-4 py-2 rounded-full text-xs font-semibold bg-rcCard text-zinc-300 border border-rcBorderHover hover:text-white cursor-pointer">Boleh Tayang</button>
+                            <button type="button" onclick="setFeedbackFilter('published')" data-fbfilter="published" class="fb-filter-pill filter-pill px-4 py-2 rounded-full text-xs font-semibold bg-rcCard text-zinc-300 border border-rcBorderHover hover:text-white cursor-pointer">Sudah Tayang</button>
+                        </div>
+                        <div class="relative w-full sm:w-64">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500 text-xs"></i>
+                            <input
+                                type="text"
+                                id="feedbackSearchInput"
+                                oninput="renderAdminFeedbacksUI()"
+                                placeholder="Cari nama klien atau saran..."
+                                class="w-full pl-9 pr-4 py-2 rounded-full bg-rcCard border border-rcBorderHover text-white placeholder-zinc-500 text-xs focus:outline-none focus:border-rcOrange transition"
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Feedback Cards List -->
+                    <div id="adminFeedbackGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                        <div class="col-span-full bg-rcSurface border border-rcBorder rounded-3xl p-10 text-center text-xs text-rcMuted">
+                            Belum ada feedback masuk. Bagikan link <strong class="text-white">rohmancapture.com/feedback</strong> ke klien setelah sesi foto selesai!
+                        </div>
                     </div>
                 </section>
 
@@ -3535,6 +3710,7 @@
                 renderAll();
                 requestAnimationFrame(() => renderAnalyticsUI());
                 fetchAnalyticsData(false);
+                fetchFeedbacksData(false);
                 showToast(`Selamat Datang, ${adminSettings.ownerName || 'Rohman'}!`, "Portal Admin Rohman Capture berhasil dibuka.");
             } else {
                 let attempts = 0;
@@ -3768,6 +3944,10 @@
                 title: 'Testimoni Klien (Our Client Happy)',
                 subtitle: 'Kelola ulasan klien yang tampil sinkron pada slider halaman utama'
             },
+            'feedback': {
+                title: 'Feedback Klien',
+                subtitle: 'Masukan kepuasan layanan, hasil editan, saran improvement, dan 1-klik terbitkan testimoni'
+            },
             'konten': {
                 title: 'Konten, Artikel & Video',
                 subtitle: 'Publikasikan panduan foto, tips klien, dan video Behind The Scenes'
@@ -3779,7 +3959,7 @@
         };
 
         function switchSection(sectionKey) {
-            ['ringkasan', 'statistik', 'teks-profil', 'portofolio', 'testimoni', 'konten', 'setting'].forEach(key => {
+            ['ringkasan', 'statistik', 'teks-profil', 'portofolio', 'testimoni', 'feedback', 'konten', 'setting'].forEach(key => {
                 const sec = document.getElementById(`section-${key}`);
                 if (sec) {
                     if (key === sectionKey) {
@@ -3815,6 +3995,11 @@
                 requestAnimationFrame(() => renderAnalyticsUI());
                 if (!analyticsHasFetched && !isFetchingAnalytics) {
                     fetchAnalyticsData(false);
+                }
+            } else if (sectionKey === 'feedback') {
+                renderAdminFeedbacksUI();
+                if (!feedbackHasFetched && !isFetchingFeedbacks) {
+                    fetchFeedbacksData(false);
                 }
             }
         }
@@ -6826,18 +7011,404 @@
         }
 
         // ---------------------------------------------------------
+        // 9C. INBOX CLIENT FEEDBACK & 1-KLIK TERBITKAN KE TESTIMONI
+        // ---------------------------------------------------------
+        const FEEDBACK_CACHE_KEY = 'rc_admin_feedbacks_cache_v1';
+        let feedbackState = {
+            items: [],
+            summary: { total: 0, newCount: 0, allowPublishCount: 0, publishedCount: 0, avgOverall: 0, avgEditing: 0 }
+        };
+        let activeFeedbackFilter = 'all';
+        let isFetchingFeedbacks = false;
+        let feedbackHasFetched = false;
+
+        function loadFeedbacksCache() {
+            try {
+                const raw = localStorage.getItem(FEEDBACK_CACHE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && Array.isArray(parsed.items)) {
+                        feedbackState = parsed;
+                    }
+                }
+            } catch (e) {}
+        }
+
+        function setFeedbackNotice(html) {
+            const box = document.getElementById('feedbackConnectionNotice');
+            if (!box) return;
+            if (!html) {
+                box.classList.add('hidden');
+                box.innerHTML = '';
+            } else {
+                box.innerHTML = html;
+                box.classList.remove('hidden');
+            }
+        }
+
+        function setFeedbackFilter(filterKey) {
+            activeFeedbackFilter = filterKey;
+            document.querySelectorAll('.fb-filter-pill').forEach(btn => {
+                const match = btn.getAttribute('data-fbfilter') === filterKey;
+                if (match) {
+                    btn.classList.add('active');
+                    btn.classList.remove('bg-rcCard', 'text-zinc-300');
+                } else {
+                    btn.classList.remove('active');
+                    btn.classList.add('bg-rcCard', 'text-zinc-300');
+                }
+            });
+            renderAdminFeedbacksUI();
+        }
+
+        function buildFeedbackUrl(withPrefill) {
+            const base = 'https://rohmancapture.com/feedback/';
+            if (!withPrefill) return base;
+            const nama = (document.getElementById('fbGenClientName')?.value || '').trim();
+            const cat = (document.getElementById('fbGenCategory')?.value || '').trim();
+            const params = new URLSearchParams();
+            if (nama) params.set('nama', nama);
+            if (cat) params.set('kategori', cat);
+            const qs = params.toString();
+            return qs ? `${base}?${qs}` : base;
+        }
+
+        function copyFeedbackFormLink(withPrefill = false) {
+            const url = buildFeedbackUrl(withPrefill);
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(url).then(() => {
+                    showToast('Link Feedback Disalin!', url);
+                }).catch(() => {
+                    prompt('Salin link feedback berikut:', url);
+                });
+            } else {
+                prompt('Salin link feedback berikut:', url);
+            }
+        }
+
+        function shareFeedbackLinkViaWhatsApp() {
+            const nama = (document.getElementById('fbGenClientName')?.value || '').trim();
+            const url = buildFeedbackUrl(true);
+            const sapa = nama ? `Halo Kak ${nama}` : 'Halo Kak';
+            const msg = `${sapa}! Terima kasih banyak sudah mempercayakan sesi fotonya bareng Rohman Capture 🙏📸\n\nKalau berkenan, boleh bantu isi feedback singkat di link ini ya biar layanan & hasil editan kita makin mantap ke depannya:\n${url}\n\nTerima kasih banyak sebelumnya! ✨`;
+            window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+        }
+
+        function renderLoveHeartsHtml(rating) {
+            const val = Math.min(5, Math.max(0, Number(rating) || 0));
+            let out = '';
+            for (let i = 1; i <= 5; i++) {
+                out += `<i class="fa-solid fa-heart text-[11px] ${i <= val ? 'text-rose-400' : 'text-zinc-700'}"></i>`;
+            }
+            return out;
+        }
+
+        async function fetchFeedbacksData(showFeedback = false) {
+            const apiUrl = (adminSettings.apiEndpoint || '').trim();
+            if (!apiUrl) {
+                setFeedbackNotice('<i class="fa-solid fa-circle-info text-rcOrange mr-1.5"></i>URL Endpoint Google Apps Script belum diisi di menu <strong>Setting → Database & API</strong>.');
+                renderAdminFeedbacksUI();
+                return;
+            }
+            if (isFetchingFeedbacks) return;
+
+            isFetchingFeedbacks = true;
+            const icon = document.getElementById('feedbackRefreshIcon');
+            if (icon) icon.classList.add('fa-spin');
+
+            try {
+                const res = await fetch(apiUrl, {
+                    method: 'POST',
+                    redirect: 'follow',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({
+                        action: 'getFeedbacks',
+                        pin: getEffectiveAdminPin()
+                    })
+                });
+                const json = await res.json();
+                if (json && json.status === 'ok' && json.feedbacks) {
+                    feedbackState = json.feedbacks;
+                    feedbackHasFetched = true;
+                    setFeedbackNotice('');
+                    try {
+                        localStorage.setItem(FEEDBACK_CACHE_KEY, JSON.stringify(feedbackState));
+                    } catch (e) {}
+                    renderAdminFeedbacksUI();
+                    if (showFeedback) {
+                        showToast('Feedback Diperbarui!', `Berhasil memuat ${feedbackState.items.length} feedback klien dari Google Sheets.`);
+                    }
+                } else if (json && json.status === 'ok' && !json.feedbacks) {
+                    setFeedbackNotice('<i class="fa-solid fa-triangle-exclamation text-rcOrange mr-1.5"></i>Apps Script belum mendukung fitur Feedback (<code>getFeedbacks</code>). Update <strong>code.gs.txt</strong> terbaru lalu klik <strong>Deploy → Kelola deployment → Versi baru</strong>.');
+                    renderAdminFeedbacksUI();
+                } else {
+                    throw new Error((json && json.message) || 'Gagal memuat feedback klien.');
+                }
+            } catch (err) {
+                setFeedbackNotice(`<i class="fa-solid fa-triangle-exclamation text-rcOrange mr-1.5"></i>Belum bisa memuat feedback: ${escapeHtml(err.message)}`);
+                renderAdminFeedbacksUI();
+                if (showFeedback) showToast('Gagal Muat Feedback', err.message);
+            } finally {
+                isFetchingFeedbacks = false;
+                if (icon) icon.classList.remove('fa-spin');
+            }
+        }
+
+        async function publishFeedbackToTestimonial(fbId) {
+            const fb = (feedbackState.items || []).find(item => String(item.id) === String(fbId));
+            if (!fb) return;
+
+            const newTestiId = 'testi-fb-' + Date.now();
+            const newTesti = normalizeTestimonialRecord({
+                id: newTestiId,
+                name: fb.name || 'Klien Rohman Capture',
+                category: fb.category || 'Prewedding',
+                location: 'Jakarta Timur',
+                session: `${fb.category || 'Prewedding'} • Jakarta Timur`,
+                quote: fb.impression || ''
+            });
+
+            testimonialsList.unshift(newTesti);
+            persistTestimonials();
+            renderAdminTestimonialsGrid();
+            renderOverviewStats();
+
+            fb.status = 'published';
+            fb.publishedTestimonialId = newTestiId;
+            if (feedbackState.summary) {
+                feedbackState.summary.publishedCount = (feedbackState.items || []).filter(i => i.status === 'published').length;
+                feedbackState.summary.newCount = (feedbackState.items || []).filter(i => i.status === 'new').length;
+            }
+            try { localStorage.setItem(FEEDBACK_CACHE_KEY, JSON.stringify(feedbackState)); } catch (e) {}
+            renderAdminFeedbacksUI();
+
+            const apiUrl = (adminSettings.apiEndpoint || '').trim();
+            if (apiUrl) {
+                try {
+                    await fetch(apiUrl, {
+                        method: 'POST',
+                        redirect: 'follow',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify({
+                            action: 'updateFeedbackStatus',
+                            pin: getEffectiveAdminPin(),
+                            id: fb.id,
+                            status: 'published',
+                            publishedTestimonialId: newTestiId
+                        })
+                    });
+                } catch (e) {}
+            }
+
+            showToast('Terbit ke Testimoni!', `Ulasan "${fb.name}" sudah masuk ke Our Client Happy & disinkronkan ke web publik.`);
+        }
+
+        function confirmDeleteFeedbackItem(fbId) {
+            const fb = (feedbackState.items || []).find(item => String(item.id) === String(fbId));
+            if (!fb) return;
+
+            openConfirmModal(
+                'Hapus Feedback Klien?',
+                `Feedback dari "${fb.name}" akan dihapus permanen dari Spreadsheet ClientFeedback.`,
+                async function() {
+                    const apiUrl = (adminSettings.apiEndpoint || '').trim();
+                    if (!apiUrl) return;
+                    try {
+                        const res = await fetch(apiUrl, {
+                            method: 'POST',
+                            redirect: 'follow',
+                            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                            body: JSON.stringify({
+                                action: 'deleteFeedback',
+                                pin: getEffectiveAdminPin(),
+                                id: fb.id
+                            })
+                        });
+                        const json = await res.json();
+                        if (json && json.status === 'ok') {
+                            feedbackState.items = (feedbackState.items || []).filter(i => String(i.id) !== String(fb.id));
+                            const list = feedbackState.items;
+                            const total = list.length;
+                            const sumOv = list.reduce((a, b) => a + (Number(b.overallRating) || 0), 0);
+                            const sumEd = list.reduce((a, b) => a + (Number(b.editingRating) || 0), 0);
+                            feedbackState.summary = {
+                                total,
+                                newCount: list.filter(i => i.status === 'new').length,
+                                allowPublishCount: list.filter(i => i.allowPublish).length,
+                                publishedCount: list.filter(i => i.status === 'published').length,
+                                avgOverall: total > 0 ? Number((sumOv / total).toFixed(1)) : 0,
+                                avgEditing: total > 0 ? Number((sumEd / total).toFixed(1)) : 0
+                            };
+                            try { localStorage.setItem(FEEDBACK_CACHE_KEY, JSON.stringify(feedbackState)); } catch (e) {}
+                            renderAdminFeedbacksUI();
+                            showToast('Feedback Dihapus', `Feedback dari "${fb.name}" telah dihapus.`);
+                        } else {
+                            throw new Error((json && json.message) || 'Gagal menghapus feedback.');
+                        }
+                    } catch (err) {
+                        showToast('Gagal Hapus Feedback', err.message);
+                    }
+                }
+            );
+        }
+
+        function renderAdminFeedbacksUI() {
+            const items = Array.isArray(feedbackState.items) ? feedbackState.items : [];
+            const summary = feedbackState.summary || { total: items.length, newCount: 0, allowPublishCount: 0, publishedCount: 0, avgOverall: 0, avgEditing: 0 };
+
+            const sideBadge = document.getElementById('sidebarFeedbackBadge');
+            if (sideBadge) sideBadge.textContent = String(summary.total || items.length);
+
+            const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+            setText('fbStatTotal', String(summary.total || items.length));
+            setText('fbStatNewBadge', `${summary.newCount || 0} baru masuk`);
+            const ovEl = document.getElementById('fbStatAvgOverall');
+            if (ovEl) ovEl.innerHTML = `${Number(summary.avgOverall || 0).toFixed(1)} <span class="text-sm text-rcMuted font-normal">/ 5</span>`;
+            const edEl = document.getElementById('fbStatAvgEditing');
+            if (edEl) edEl.innerHTML = `${Number(summary.avgEditing || 0).toFixed(1)} <span class="text-sm text-rcMuted font-normal">/ 5</span>`;
+            setText('fbStatPublishedCount', String(summary.publishedCount || 0));
+            setText('fbStatAllowPublishText', `${summary.allowPublishCount || 0} klien izinkan tayang`);
+
+            const grid = document.getElementById('adminFeedbackGrid');
+            if (!grid) return;
+
+            const q = (document.getElementById('feedbackSearchInput')?.value || '').trim().toLowerCase();
+            const filtered = items.filter(item => {
+                if (activeFeedbackFilter === 'new' && item.status !== 'new') return false;
+                if (activeFeedbackFilter === 'allow' && !item.allowPublish) return false;
+                if (activeFeedbackFilter === 'published' && item.status !== 'published') return false;
+                if (q) {
+                    const blob = `${item.name} ${item.category} ${item.impression} ${item.editingCritique} ${item.improvement}`.toLowerCase();
+                    if (!blob.includes(q)) return false;
+                }
+                return true;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full bg-rcSurface border border-rcBorder rounded-3xl p-10 text-center space-y-2">
+                        <div class="text-sm font-bold text-white">Belum Ada Feedback di Filter Ini</div>
+                        <p class="text-xs text-rcMuted font-sans">Bagikan link <code class="text-rcOrangeLight">rohmancapture.com/feedback</code> ke klien setelah sesi foto selesai.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(item => {
+                const isPublished = item.status === 'published';
+                const statusBadge = isPublished
+                    ? '<span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-[10px] font-bold">Sudah Tayang</span>'
+                    : '<span class="px-2.5 py-0.5 rounded-full bg-rcOrange/15 text-rcOrangeLight border border-rcOrange/30 text-[10px] font-bold">Baru</span>';
+                const allowBadge = item.allowPublish
+                    ? '<span class="px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-300 text-[10px] font-bold"><i class="fa-solid fa-globe mr-1"></i>Boleh Tayang</span>'
+                    : '<span class="px-2.5 py-0.5 rounded-full bg-zinc-800 text-zinc-400 text-[10px] font-bold"><i class="fa-solid fa-lock mr-1"></i>Privat</span>';
+
+                return `
+                    <article class="bg-rcSurface border border-rcBorder hover:border-rcOrange/40 rounded-3xl p-5 sm:p-6 flex flex-col justify-between gap-4 transition">
+                        <div class="space-y-4">
+                            <!-- Top Row -->
+                            <div class="flex items-start justify-between gap-3">
+                                <div class="min-w-0">
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <h3 class="text-base font-bold text-white truncate">${escapeHtml(item.name || 'Klien')}</h3>
+                                        <span class="px-2.5 py-0.5 rounded-full bg-rcCard border border-rcBorderHover text-[11px] font-soft font-bold text-rcOrangeLight">${escapeHtml(item.category || 'Sesi Foto')}</span>
+                                    </div>
+                                    <div class="text-[11px] text-zinc-500 font-soft mt-1">${escapeHtml(item.submittedAt || '-')} WIB</div>
+                                </div>
+                                <div class="flex flex-wrap items-center justify-end gap-1.5 shrink-0">
+                                    ${statusBadge}
+                                    ${allowBadge}
+                                </div>
+                            </div>
+
+                            <!-- 2 Love Ratings -->
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <div class="p-3 rounded-2xl bg-rcCard border border-rcBorder">
+                                    <div class="text-[10px] text-rcMuted font-soft font-bold uppercase">Layanan Foto</div>
+                                    <div class="flex items-center gap-1 mt-1">
+                                        ${renderLoveHeartsHtml(item.overallRating)}
+                                        <span class="text-xs font-bold text-white ml-1">${item.overallRating}/5</span>
+                                    </div>
+                                </div>
+                                <div class="p-3 rounded-2xl bg-rcCard border border-rcBorder">
+                                    <div class="text-[10px] text-rcMuted font-soft font-bold uppercase">Hasil Editan</div>
+                                    <div class="flex items-center gap-1 mt-1">
+                                        ${renderLoveHeartsHtml(item.editingRating)}
+                                        <span class="text-xs font-bold text-white ml-1">${item.editingRating}/5</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Kesan -->
+                            <div class="p-4 rounded-2xl bg-rcCard/70 border border-rcBorder space-y-1">
+                                <div class="text-[10px] font-soft font-bold uppercase tracking-wider text-rcOrangeLight">Kesan Kerjasama</div>
+                                <p class="text-xs sm:text-sm text-zinc-200 font-sans leading-relaxed whitespace-pre-line">"${escapeHtml(item.impression || '-')}"</p>
+                            </div>
+
+                            ${item.editingCritique ? `
+                                <div class="p-3.5 rounded-2xl bg-amber-500/5 border border-amber-500/20 space-y-1">
+                                    <div class="text-[10px] font-soft font-bold uppercase tracking-wider text-amber-300">Catatan Kekurangan Editan (Privat)</div>
+                                    <p class="text-xs text-zinc-300 font-sans leading-relaxed whitespace-pre-line">${escapeHtml(item.editingCritique)}</p>
+                                </div>
+                            ` : ''}
+
+                            ${item.improvement ? `
+                                <div class="p-3.5 rounded-2xl bg-sky-500/5 border border-sky-500/20 space-y-1">
+                                    <div class="text-[10px] font-soft font-bold uppercase tracking-wider text-sky-300">Saran Improvement (Privat)</div>
+                                    <p class="text-xs text-zinc-300 font-sans leading-relaxed whitespace-pre-line">${escapeHtml(item.improvement)}</p>
+                                </div>
+                            ` : ''}
+                        </div>
+
+                        <!-- Action Footer -->
+                        <div class="pt-3 border-t border-rcBorder flex flex-wrap items-center justify-between gap-2">
+                            ${isPublished ? `
+                                <span class="px-3.5 py-2 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-xs font-bold inline-flex items-center gap-1.5">
+                                    <i class="fa-solid fa-check"></i>
+                                    <span>Sudah Tayang di Testimoni</span>
+                                </span>
+                            ` : `
+                                <button
+                                    type="button"
+                                    onclick="publishFeedbackToTestimonial('${escapeHtml(String(item.id))}')"
+                                    ${item.allowPublish ? '' : 'title="Klien tidak mencentang izin tayang — pastikan sudah konfirmasi dulu"'}
+                                    class="pill-btn px-4 py-2 rounded-full ${item.allowPublish ? 'bg-rcOrange hover:bg-rcOrangeHover text-rcBlack font-bold' : 'bg-rcCard hover:bg-[#191919] text-zinc-300 border border-rcBorderHover font-semibold'} text-xs inline-flex items-center gap-1.5 cursor-pointer"
+                                >
+                                    <i class="fa-solid fa-star"></i>
+                                    <span>${item.allowPublish ? 'Terbitkan ke Testimoni' : 'Terbitkan (Privat)'}</span>
+                                </button>
+                            `}
+
+                            <button
+                                type="button"
+                                onclick="confirmDeleteFeedbackItem('${escapeHtml(String(item.id))}')"
+                                class="pill-btn px-3.5 py-2 rounded-full bg-rcCard hover:bg-red-500/15 text-zinc-400 hover:text-red-400 border border-rcBorderHover hover:border-red-500/35 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                            >
+                                <i class="fa-solid fa-trash-can"></i>
+                                <span>Hapus</span>
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // ---------------------------------------------------------
         // 10. INITIALIZATION ON WINDOW LOAD
         // ---------------------------------------------------------
         window.onload = function() {
             loadStateFromStorage();
             loadAnalyticsCache();
+            loadFeedbacksCache();
             syncPublicLocalCache();
             checkLockState();
             startAutoLockWatcher();
             renderAll();
             renderAnalyticsUI();
+            renderAdminFeedbacksUI();
             pullFromCloud();
             fetchAnalyticsData(false);
+            fetchFeedbacksData(false);
 
             ['testimonialNameInput', 'testimonialLocationInput', 'testimonialQuoteInput'].forEach(id => {
                 const el = document.getElementById(id);

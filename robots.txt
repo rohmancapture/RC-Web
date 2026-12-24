@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /admin.html
+Disallow: /feedback/
 
 Sitemap: https://rohmancapture.com/sitemap.xml
